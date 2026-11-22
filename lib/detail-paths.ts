@@ -24,6 +24,7 @@ export const relatedReleases: Record<string, readonly string[]> = {
   'sexploitation-cinema': ['sexploitation-cinema', 'sexploitation-cinema-limited-edition'],
   goddess: ['goddess'],
   schlager: ['schlager'],
+  'acoustic-costumes': ['acoustic-costumes'],
   tumulte: ['tumulte', 'en-ordre', 'no-bottom-no-top'],
   'en-ordre': ['en-ordre'],
   'the-flood': ['the-flood'],

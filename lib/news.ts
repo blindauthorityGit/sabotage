@@ -505,6 +505,12 @@ const goddessReleaseDetails = `**GODDESS**
 **DIGITAL RE-RELEASE — 20.11.2026**
 **SUB CULTURE RECORDS**
 
+[APPLE MUSIC](https://music.apple.com/de/album/goddess-ep/6835804170)
+
+[AMAZON MUSIC](https://amazon.de/music/player/albums/B0HRZ7MY2N)
+
+[SPOTIFY](https://open.spotify.com/intl-de/album/4cxC4ODD9NIzRcLTZi6Kvn)
+
 **THE PAST IS NOT DEAD. IT'S JUST GETTING LOUDER.**
 
 #SABOTAGEQCQC #Goddess #SubCultureRecords #Front242 #DanielBressanutti #NUDE #TehoTeardo #WilfridMoulin #MauroChiarotto #EBM #ElectronicBodyMusic #IndustrialMusic`;
@@ -938,5 +944,299 @@ SABOTAGE QCQC? – SOUND. RESISTANCE. NO BORDERS.
 [www.sabotageqcqc.online](https://www.sabotageqcqc.online/)
 
 #SABOTAGEQCQC #TUMULTE #SubCultureRecords #DanseMacabre #DasIch #LesFleursDuMal #EBM #ElectronicBodyMusic #IndustrialMusic #Darkwave #ElectroPunk #ReRelease`,
+  },
+};
+
+export const acousticCostumesNews: NewsItem = {
+  _id: 'acoustic-costumes-2026-12-18',
+  title: 'SABOTAGE QCQC? – ACOUSTIC COSTUMES',
+  date: '2026-12-18',
+  imageUrl: '/assets/acoustic-costumes-news.webp',
+  imageWidth: 1122,
+  imageHeight: 1402,
+  imageAlt: {
+    en: 'ACOUSTIC COSTUMES digital re-release poster, December 18, 2026',
+    de: 'Poster zur digitalen Wiederveröffentlichung von ACOUSTIC COSTUMES am 18. Dezember 2026',
+    fr: 'Affiche de la réédition numérique de ACOUSTIC COSTUMES du 18 décembre 2026',
+    es: 'Cartel de la reedición digital de ACOUSTIC COSTUMES del 18 de diciembre de 2026',
+  },
+  body: {
+    en: `**RARE REMIXES. UNEXPECTED COLLABORATIONS. REDISCOVERED.**
+
+**DIGITAL RE-RELEASE · DECEMBER 18, 2026**
+**SUB CULTURE RECORDS**
+
+Originally released in 1998 on NIGHTBREED RECORDINGS UK, **ACOUSTIC COSTUMES** was never just another SABOTAGE QCQC? studio album.
+
+It was a special collection of rare remixes, alternative versions and recordings, bringing together different creative interpretations of the SABOTAGE QCQC? sound.
+
+Among the highlights are collaborations with some remarkable names from the international electronic underground:
+
+**DANIEL B. & PATRICK CODENYS (FRONT 242)** – involved in the production of GODDESS and NAU-SEA, with DANIEL B. also remixing WILD CHILD.
+
+**PANKOW / MAURIZIO FASOLO** – responsible for a distinctive reworking of DO WHAT YOU DO and a remix of ESCAPE.
+
+**DIE WARZAU** – delivering powerful remixes of HEARTS & BOMBS and FREIHEIT.
+
+**MEATHEAD** – contributing a striking reinterpretation of DWYD (REPRISE).
+
+Together with tracks such as SCHMERZ (PAIN), LA LUNE, BIN ICH and ALL THAT I CAN FEEL, the collection reveals another side of the musical identity of SABOTAGE QCQC?.
+
+A meeting of different approaches, personalities and sounds — connected by a shared willingness to experiment.
+
+On **December 18, 2026**, SUB CULTURE RECORDS brings ACOUSTIC COSTUMES back into the digital present.
+
+**NOT JUST A COLLECTION. A DOCUMENT OF CREATIVE EXCHANGE.**
+
+SABOTAGE QCQC? – SOUND. RESISTANCE. NO BORDERS.
+
+[www.sabotageqcqc.online](https://www.sabotageqcqc.online/)
+
+#SABOTAGEQCQC #AcousticCostumes #Front242 #Pankow #DieWarzau #Meathead #SubCultureRecords #EBM #IndustrialMusic #ReRelease`,
+    de: `**RARE REMIXES. UNEXPECTED COLLABORATIONS. REDISCOVERED.**
+
+**DIGITAL RE-RELEASE · 18. DEZEMBER 2026**
+**SUB CULTURE RECORDS**
+
+Ursprünglich 1998 bei NIGHTBREED RECORDINGS UK erschienen, war **ACOUSTIC COSTUMES** nie einfach nur ein weiteres Studioalbum von SABOTAGE QCQC?.
+
+Es war eine besondere Sammlung seltener Remixe, alternativer Versionen und Aufnahmen, die unterschiedliche kreative Interpretationen des Sounds von SABOTAGE QCQC? zusammenführte.
+
+Zu den Höhepunkten gehören Kooperationen mit bemerkenswerten Namen des internationalen elektronischen Undergrounds:
+
+**DANIEL B. & PATRICK CODENYS (FRONT 242)** – beteiligt an der Produktion von GODDESS und NAU-SEA; DANIEL B. steuerte außerdem einen Remix von WILD CHILD bei.
+
+**PANKOW / MAURIZIO FASOLO** – verantwortlich für eine eigenständige Neubearbeitung von DO WHAT YOU DO und einen Remix von ESCAPE.
+
+**DIE WARZAU** – mit kraftvollen Remixen von HEARTS & BOMBS und FREIHEIT.
+
+**MEATHEAD** – mit einer markanten Neuinterpretation von DWYD (REPRISE).
+
+Zusammen mit Stücken wie SCHMERZ (PAIN), LA LUNE, BIN ICH und ALL THAT I CAN FEEL zeigt die Sammlung eine weitere Seite der musikalischen Identität von SABOTAGE QCQC?.
+
+Ein Zusammentreffen unterschiedlicher Ansätze, Persönlichkeiten und Klänge — verbunden durch die gemeinsame Lust am Experiment.
+
+Am **18. Dezember 2026** bringt SUB CULTURE RECORDS ACOUSTIC COSTUMES zurück in die digitale Gegenwart.
+
+**NOT JUST A COLLECTION. A DOCUMENT OF CREATIVE EXCHANGE.**
+
+SABOTAGE QCQC? – SOUND. RESISTANCE. NO BORDERS.
+
+[www.sabotageqcqc.online](https://www.sabotageqcqc.online/)
+
+#SABOTAGEQCQC #AcousticCostumes #Front242 #Pankow #DieWarzau #Meathead #SubCultureRecords #EBM #IndustrialMusic #ReRelease`,
+    fr: `**RARE REMIXES. UNEXPECTED COLLABORATIONS. REDISCOVERED.**
+
+**DIGITAL RE-RELEASE · 18 DÉCEMBRE 2026**
+**SUB CULTURE RECORDS**
+
+Sorti à l’origine en 1998 chez NIGHTBREED RECORDINGS UK, **ACOUSTIC COSTUMES** n’a jamais été un simple album studio de plus pour SABOTAGE QCQC?.
+
+Cette collection singulière de remixes rares, de versions alternatives et d’enregistrements réunissait différentes interprétations créatives du son de SABOTAGE QCQC?.
+
+Parmi ses moments forts figurent des collaborations avec des noms marquants de l’underground électronique international :
+
+**DANIEL B. & PATRICK CODENYS (FRONT 242)** – impliqués dans la production de GODDESS et NAU-SEA, DANIEL B. signant également un remix de WILD CHILD.
+
+**PANKOW / MAURIZIO FASOLO** – à l’origine d’une relecture singulière de DO WHAT YOU DO et d’un remix de ESCAPE.
+
+**DIE WARZAU** – avec de puissants remixes de HEARTS & BOMBS et FREIHEIT.
+
+**MEATHEAD** – avec une réinterprétation saisissante de DWYD (REPRISE).
+
+Aux côtés de titres comme SCHMERZ (PAIN), LA LUNE, BIN ICH et ALL THAT I CAN FEEL, cette collection révèle une autre facette de l’identité musicale de SABOTAGE QCQC?.
+
+Une rencontre d’approches, de personnalités et de sons différents — unis par une même volonté d’expérimenter.
+
+Le **18 décembre 2026**, SUB CULTURE RECORDS ramène ACOUSTIC COSTUMES dans le présent numérique.
+
+**NOT JUST A COLLECTION. A DOCUMENT OF CREATIVE EXCHANGE.**
+
+SABOTAGE QCQC? – SOUND. RESISTANCE. NO BORDERS.
+
+[www.sabotageqcqc.online](https://www.sabotageqcqc.online/)
+
+#SABOTAGEQCQC #AcousticCostumes #Front242 #Pankow #DieWarzau #Meathead #SubCultureRecords #EBM #IndustrialMusic #ReRelease`,
+    es: `**RARE REMIXES. UNEXPECTED COLLABORATIONS. REDISCOVERED.**
+
+**DIGITAL RE-RELEASE · 18 DE DICIEMBRE DE 2026**
+**SUB CULTURE RECORDS**
+
+Publicado originalmente en 1998 por NIGHTBREED RECORDINGS UK, **ACOUSTIC COSTUMES** nunca fue simplemente otro álbum de estudio de SABOTAGE QCQC?.
+
+Fue una colección especial de remezclas poco comunes, versiones alternativas y grabaciones que reunía distintas interpretaciones creativas del sonido de SABOTAGE QCQC?.
+
+Entre sus momentos destacados figuran colaboraciones con nombres notables del underground electrónico internacional:
+
+**DANIEL B. & PATRICK CODENYS (FRONT 242)** – participaron en la producción de GODDESS y NAU-SEA; DANIEL B. también remezcló WILD CHILD.
+
+**PANKOW / MAURIZIO FASOLO** – responsables de una singular reelaboración de DO WHAT YOU DO y de una remezcla de ESCAPE.
+
+**DIE WARZAU** – con potentes remezclas de HEARTS & BOMBS y FREIHEIT.
+
+**MEATHEAD** – con una impactante reinterpretación de DWYD (REPRISE).
+
+Junto a temas como SCHMERZ (PAIN), LA LUNE, BIN ICH y ALL THAT I CAN FEEL, la colección revela otra faceta de la identidad musical de SABOTAGE QCQC?.
+
+Un encuentro de enfoques, personalidades y sonidos diferentes — unidos por una voluntad compartida de experimentar.
+
+El **18 de diciembre de 2026**, SUB CULTURE RECORDS devuelve ACOUSTIC COSTUMES al presente digital.
+
+**NOT JUST A COLLECTION. A DOCUMENT OF CREATIVE EXCHANGE.**
+
+SABOTAGE QCQC? – SOUND. RESISTANCE. NO BORDERS.
+
+[www.sabotageqcqc.online](https://www.sabotageqcqc.online/)
+
+#SABOTAGEQCQC #AcousticCostumes #Front242 #Pankow #DieWarzau #Meathead #SubCultureRecords #EBM #IndustrialMusic #ReRelease`,
+  },
+};
+
+export const goneNews: NewsItem = {
+  _id: 'gone-2026-12-20',
+  title: 'SABOTAGE QCQC? – GONE',
+  date: '2026-12-20',
+  imageUrl: '/assets/gone-news.webp',
+  imageWidth: 1254,
+  imageHeight: 1254,
+  imageAlt: {
+    en: 'SABOTAGE QCQC? – GONE cover with the HOLD TIGHT, HOLD ON and BESIDE ME mixes and THE FLOOD (TUMULTE VERSION)',
+    de: 'Cover von SABOTAGE QCQC? – GONE mit den Mixen HOLD TIGHT, HOLD ON und BESIDE ME sowie THE FLOOD (TUMULTE VERSION)',
+    fr: 'Pochette de SABOTAGE QCQC? – GONE avec les mixes HOLD TIGHT, HOLD ON et BESIDE ME et THE FLOOD (TUMULTE VERSION)',
+    es: 'Portada de SABOTAGE QCQC? – GONE con las mezclas HOLD TIGHT, HOLD ON y BESIDE ME y THE FLOOD (TUMULTE VERSION)',
+  },
+  body: {
+    en: `**BUILT FOR THE DANCEFLOOR. MADE TO STAND APART.**
+
+**NEW RELEASE · DECEMBER 20, 2026**
+
+SABOTAGE QCQC? is back with another dose of uncompromising electronic energy.
+
+**GONE** is a powerful, dancefloor-driven track with a character of its own — combining relentless rhythms, driving basslines and the raw intensity that has always been part of the SABOTAGE QCQC? DNA.
+
+No formulas. No compromises. Just electronic music with attitude.
+
+The release features **three different versions of GONE**, each exploring a different side of the track:
+
+**HOLD TIGHT MIX**
+**HOLD ON MIX**
+**BESIDE ME MIX**
+
+And there's more.
+
+The release also includes **THE FLOOD (TUMULTE VERSION)** — another interpretation of one of the recent productions by SABOTAGE QCQC?, connecting the band's unmistakable energy with its ongoing musical evolution.
+
+Four tracks. Different perspectives. One unmistakable attitude.
+
+More than three decades after the beginning, SABOTAGE QCQC? continues to push forward — not to recreate the past, but to challenge the present.
+
+**WE WERE NEVER HERE TO FIT IN.**
+
+**GONE – OUT DECEMBER 20, 2026**
+
+SABOTAGE QCQC? – SOUND. RESISTANCE. NO BORDERS.
+
+[www.sabotageqcqc.online](https://www.sabotageqcqc.online/)
+
+#SABOTAGEQCQC #GONE #TheFlood #EBM #ElectronicBodyMusic #IndustrialDance #ElectroPunk #DarkElectronic #ElectronicMusic #NewRelease #UndergroundMusic`,
+    de: `**BUILT FOR THE DANCEFLOOR. MADE TO STAND APART.**
+
+**NEW RELEASE · 20. DEZEMBER 2026**
+
+SABOTAGE QCQC? sind zurück mit einer weiteren Dosis kompromissloser elektronischer Energie.
+
+**GONE** ist ein kraftvoller, auf die Tanzfläche ausgerichteter Track mit eigenem Charakter — unerbittliche Rhythmen und treibende Basslinien treffen auf jene rohe Intensität, die schon immer zur DNA von SABOTAGE QCQC? gehört hat.
+
+Keine Formeln. Keine Kompromisse. Einfach elektronische Musik mit Haltung.
+
+Die Veröffentlichung enthält **drei unterschiedliche Versionen von GONE**, die jeweils eine andere Seite des Tracks erkunden:
+
+**HOLD TIGHT MIX**
+**HOLD ON MIX**
+**BESIDE ME MIX**
+
+Und es gibt noch mehr.
+
+Außerdem enthalten ist **THE FLOOD (TUMULTE VERSION)** — eine weitere Interpretation einer der jüngsten Produktionen von SABOTAGE QCQC?, die die unverwechselbare Energie der Band mit ihrer fortlaufenden musikalischen Entwicklung verbindet.
+
+Vier Tracks. Unterschiedliche Perspektiven. Eine unverwechselbare Haltung.
+
+Mehr als drei Jahrzehnte nach den Anfängen gehen SABOTAGE QCQC? weiter nach vorn — um die Gegenwart herauszufordern, statt die Vergangenheit zu wiederholen.
+
+**WE WERE NEVER HERE TO FIT IN.**
+
+**GONE – OUT DECEMBER 20, 2026**
+
+SABOTAGE QCQC? – SOUND. RESISTANCE. NO BORDERS.
+
+[www.sabotageqcqc.online](https://www.sabotageqcqc.online/)
+
+#SABOTAGEQCQC #GONE #TheFlood #EBM #ElectronicBodyMusic #IndustrialDance #ElectroPunk #DarkElectronic #ElectronicMusic #NewRelease #UndergroundMusic`,
+    fr: `**BUILT FOR THE DANCEFLOOR. MADE TO STAND APART.**
+
+**NEW RELEASE · 20 DÉCEMBRE 2026**
+
+SABOTAGE QCQC? revient avec une nouvelle dose d’énergie électronique sans compromis.
+
+**GONE** est un titre puissant, taillé pour le dancefloor et doté d’un caractère bien à lui — mêlant rythmes implacables, lignes de basse entraînantes et cette intensité brute qui a toujours fait partie de l’ADN de SABOTAGE QCQC?.
+
+Pas de formules. Pas de compromis. Juste de la musique électronique avec de l’attitude.
+
+La sortie propose **trois versions différentes de GONE**, chacune explorant une autre facette du titre :
+
+**HOLD TIGHT MIX**
+**HOLD ON MIX**
+**BESIDE ME MIX**
+
+Et ce n’est pas tout.
+
+Elle comprend également **THE FLOOD (TUMULTE VERSION)** — une nouvelle interprétation de l’une des productions récentes de SABOTAGE QCQC?, reliant l’énergie unique du groupe à son évolution musicale continue.
+
+Quatre titres. Différentes perspectives. Une attitude reconnaissable entre toutes.
+
+Plus de trois décennies après ses débuts, SABOTAGE QCQC? continue d’avancer — pour bousculer le présent plutôt que recréer le passé.
+
+**WE WERE NEVER HERE TO FIT IN.**
+
+**GONE – OUT DECEMBER 20, 2026**
+
+SABOTAGE QCQC? – SOUND. RESISTANCE. NO BORDERS.
+
+[www.sabotageqcqc.online](https://www.sabotageqcqc.online/)
+
+#SABOTAGEQCQC #GONE #TheFlood #EBM #ElectronicBodyMusic #IndustrialDance #ElectroPunk #DarkElectronic #ElectronicMusic #NewRelease #UndergroundMusic`,
+    es: `**BUILT FOR THE DANCEFLOOR. MADE TO STAND APART.**
+
+**NEW RELEASE · 20 DE DICIEMBRE DE 2026**
+
+SABOTAGE QCQC? regresa con otra dosis de energía electrónica sin concesiones.
+
+**GONE** es un tema potente, orientado a la pista de baile y con carácter propio — combina ritmos implacables, líneas de bajo contundentes y la intensidad cruda que siempre ha formado parte del ADN de SABOTAGE QCQC?.
+
+Sin fórmulas. Sin concesiones. Solo música electrónica con actitud.
+
+El lanzamiento presenta **tres versiones diferentes de GONE**, cada una explorando una faceta distinta del tema:
+
+**HOLD TIGHT MIX**
+**HOLD ON MIX**
+**BESIDE ME MIX**
+
+Y hay más.
+
+También incluye **THE FLOOD (TUMULTE VERSION)** — otra interpretación de una de las producciones recientes de SABOTAGE QCQC?, que conecta la energía inconfundible de la banda con su constante evolución musical.
+
+Cuatro temas. Diferentes perspectivas. Una actitud inconfundible.
+
+Más de tres décadas después de sus inicios, SABOTAGE QCQC? sigue avanzando — para desafiar el presente, en lugar de recrear el pasado.
+
+**WE WERE NEVER HERE TO FIT IN.**
+
+**GONE – OUT DECEMBER 20, 2026**
+
+SABOTAGE QCQC? – SOUND. RESISTANCE. NO BORDERS.
+
+[www.sabotageqcqc.online](https://www.sabotageqcqc.online/)
+
+#SABOTAGEQCQC #GONE #TheFlood #EBM #ElectronicBodyMusic #IndustrialDance #ElectroPunk #DarkElectronic #ElectronicMusic #NewRelease #UndergroundMusic`,
   },
 };

@@ -2,10 +2,15 @@ import {cache} from 'react';
 import {normalizeBandName} from './band-name';
 import {getHome, getReleases, getSettings, type Link, type Module, type Page} from './content';
 import {additionalCatalogueReleases, currentReleasesModule, enOrdreRelease, fallbackPage, sampleReleases} from './fallback';
-import {coldFragmentsNews, emmoBizNews, enOrdreNews, goddessNews, memeNews, monCoeurNews, orageRemixNews, secretTracksNews, schlagerNews, sexploitationCinemaNews, subCultureNews, theFloodNews, tumulteNews} from './news';
+import {acousticCostumesNews, coldFragmentsNews, emmoBizNews, enOrdreNews, goddessNews, goneNews, memeNews, monCoeurNews, orageRemixNews, secretTracksNews, schlagerNews, sexploitationCinemaNews, subCultureNews, theFloodNews, tumulteNews} from './news';
 import {releaseArtworkKey, withCoverFallback} from './release-artwork';
 
 const catalogueStreaming: Readonly<Record<string, Link[]>> = {
+  goddess: [
+    {label: 'Apple Music', url: 'https://music.apple.com/de/album/goddess-ep/6835804170', kind: 'stream', enabled: true},
+    {label: 'Amazon Music', url: 'https://amazon.de/music/player/albums/B0HRZ7MY2N', kind: 'stream', enabled: true},
+    {label: 'Spotify', url: 'https://open.spotify.com/intl-de/album/4cxC4ODD9NIzRcLTZi6Kvn', kind: 'stream', enabled: true},
+  ],
   annorlunda: [
     {label: 'Apple Music', url: 'https://music.apple.com/de/album/annorlunda-ep/6831185707', kind: 'stream', enabled: true},
     {label: 'Spotify', url: 'https://open.spotify.com/album/5IWeIOmlCJQD7mDGPMHvSB', kind: 'stream', enabled: true},
@@ -134,7 +139,7 @@ function connectReleases(page: Page, releases: Awaited<ReturnType<typeof getRele
     if (module._type !== 'module_newsGrid') return module;
 
     const news = module.newsRefs ?? [];
-    const localNews = [tumulteNews, schlagerNews, sexploitationCinemaNews, goddessNews, enOrdreNews, orageRemixNews, subCultureNews, emmoBizNews, theFloodNews, memeNews, monCoeurNews, coldFragmentsNews, secretTracksNews].filter(entry => !news.some(item =>
+    const localNews = [goneNews, acousticCostumesNews, tumulteNews, schlagerNews, sexploitationCinemaNews, goddessNews, enOrdreNews, orageRemixNews, subCultureNews, emmoBizNews, theFloodNews, memeNews, monCoeurNews, coldFragmentsNews, secretTracksNews].filter(entry => !news.some(item =>
       item._id === entry._id || (item.date === entry.date &&
         normalizeBandName(item.title.trim()).replace(/:$/, '').toUpperCase() === normalizeBandName(entry.title).replace(/:$/, '').toUpperCase())
     ));
