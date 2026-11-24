@@ -9,6 +9,7 @@ const menu = [
   ['NEWS', '/#news'],
   ['ABOUT', '/#about'],
   ['MANIFESTO', '/manifesto'],
+  ['THE IRON HEEL', '/the-iron-heel'],
   ['CONNECT', '/#connect'],
 ] as const;
 

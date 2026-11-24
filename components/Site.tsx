@@ -3,6 +3,7 @@ import {useEffect, useRef, useState} from 'react';
 import type {Page,Module,Release,Link,Localized,NewsItem,RandomItem} from '../lib/content';
 import {normalizeReleaseTitle, releaseArtworkKey} from '../lib/release-artwork';
 import SiteHeader from './SiteHeader';
+import Spreadshop from './Spreadshop';
 import {languageHref, locales, tr, type Language} from '../lib/language';
 import {translateText} from '../lib/translations';
 import {newsPath, releasePath} from '../lib/detail-paths';
@@ -179,7 +180,7 @@ function RandomGallery({items, lang}: {items?: RandomItem[]; lang: Language}) {
       <ul className="random-gallery-grid">
         {gallery.map((item: RandomItem) => (
           <li key={item._id}>
-            <a href={item.fileUrl || item.imageUrl} target="_blank" rel="noopener noreferrer">
+            <a href={item.fileUrl === '/the-iron-heel' ? languageHref(item.fileUrl, lang) : item.fileUrl || item.imageUrl} target={item.fileUrl === '/the-iron-heel' ? undefined : '_blank'} rel="noopener noreferrer">
               {item.imageUrl && (
                 <img src={item.imageUrl} alt="" width={item.width} height={item.height} loading="lazy"/>
               )}
@@ -195,7 +196,7 @@ function RandomGallery({items, lang}: {items?: RandomItem[]; lang: Language}) {
 
 const wearPhotos = [
   {
-    "src": "/assets/wear-vintage.webp",
+    "src": "/assets/wear-vintage.png",
     "width": 700,
     "height": 771,
     "alt": {
@@ -206,7 +207,7 @@ const wearPhotos = [
     }
   },
   {
-    "src": "/assets/wear-oversize.webp",
+    "src": "/assets/wear-oversize.png",
     "width": 700,
     "height": 782,
     "alt": {
@@ -217,7 +218,7 @@ const wearPhotos = [
     }
   },
   {
-    "src": "/assets/wear-tank.webp",
+    "src": "/assets/wear-tank.png",
     "width": 700,
     "height": 1061,
     "alt": {
@@ -228,7 +229,7 @@ const wearPhotos = [
     }
   },
   {
-    "src": "/assets/wear-sweatshirt.webp",
+    "src": "/assets/wear-sweatshirt.png",
     "width": 700,
     "height": 840,
     "alt": {
@@ -239,7 +240,7 @@ const wearPhotos = [
     }
   },
   {
-    "src": "/assets/wear-distressed.webp",
+    "src": "/assets/wear-distressed.png",
     "width": 700,
     "height": 820,
     "alt": {
@@ -250,7 +251,7 @@ const wearPhotos = [
     }
   },
   {
-    "src": "/assets/wear-grunge.webp",
+    "src": "/assets/wear-grunge.png",
     "width": 700,
     "height": 896,
     "alt": {
@@ -261,7 +262,7 @@ const wearPhotos = [
     }
   },
   {
-    "src": "/assets/wear-chest-logo.webp",
+    "src": "/assets/wear-chest-logo.png",
     "width": 700,
     "height": 925,
     "alt": {
@@ -272,7 +273,7 @@ const wearPhotos = [
     }
   },
   {
-    "src": "/assets/wear-raglan.webp",
+    "src": "/assets/wear-raglan.png",
     "width": 700,
     "height": 604,
     "alt": {
@@ -283,7 +284,7 @@ const wearPhotos = [
     }
   },
   {
-    "src": "/assets/wear-grey-shirt.webp",
+    "src": "/assets/wear-grey-shirt.png",
     "width": 700,
     "height": 933,
     "alt": {
@@ -309,7 +310,7 @@ function Section({module, lang, index}: {module: Module; lang: Language; index: 
   const titleWithPrefix = heading.match(/^(THE|DAS|BACK|LATEST|AKTUELLER|CURRENT|AKTUELLE|LISTEN &|HÖREN &)\s+(.+)$/i);
   const titleWithSuffix = heading.match(/^(.+?)\s+(\/\s*.+)$/);
   const graphic = isWear
-    ? {src: '/assets/sabotage-fist.webp', width: 640, height: 827}
+    ? {src: '/assets/sabotage-fist.png', width: 640, height: 827}
     : type === 'statement'
       ? {src: '/assets/sabotage-roundel.webp', width: 640, height: 681}
       : null;
@@ -406,6 +407,7 @@ if (type === 'linkGrid') {
           ))}
         </div>
       )}
+      {isWear && <Spreadshop lang={lang}/>}
     </section>
   );
 }

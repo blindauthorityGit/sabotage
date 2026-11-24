@@ -82,5 +82,125 @@
     "imageUrl": "/assets/random/je-taime.webp",
     "width": 1440,
     "height": 960
+  },
+  {
+    "_id": "iron-heel-trotsky-art",
+    "title": "LEON TROTSKY · ART AND RESISTANCE",
+    "imageUrl": "/assets/iron-heel/trotsky-art-768.jpg",
+    "fileUrl": "/the-iron-heel",
+    "width": 768,
+    "height": 512
+  },
+  {
+    "_id": "iron-heel-brecht",
+    "title": "BERTOLT BRECHT · THE THEATRE OF RESISTANCE",
+    "imageUrl": "/assets/iron-heel/brecht-768.jpg",
+    "fileUrl": "/the-iron-heel",
+    "width": 768,
+    "height": 512
+  },
+  {
+    "_id": "iron-heel-huxley-consumption",
+    "title": "ALDOUS HUXLEY · BRAVE NEW WORLD",
+    "imageUrl": "/assets/iron-heel/huxley-consumption-768.jpg",
+    "fileUrl": "/the-iron-heel",
+    "width": 768,
+    "height": 512
+  },
+  {
+    "_id": "iron-heel-godard",
+    "title": "GODARD · CINEMA AS A POLITICAL WEAPON",
+    "imageUrl": "/assets/iron-heel/godard-768.jpg",
+    "fileUrl": "/the-iron-heel",
+    "width": 768,
+    "height": 512
+  },
+  {
+    "_id": "iron-heel-huxley-simulation",
+    "title": "ALDOUS HUXLEY · BRAVE NEW WORLD",
+    "imageUrl": "/assets/iron-heel/huxley-simulation-768.jpg",
+    "fileUrl": "/the-iron-heel",
+    "width": 768,
+    "height": 512
+  },
+  {
+    "_id": "iron-heel-debord",
+    "title": "GUY DEBORD · THE SOCIETY OF THE SPECTACLE",
+    "imageUrl": "/assets/iron-heel/debord-768.jpg",
+    "fileUrl": "/the-iron-heel",
+    "width": 768,
+    "height": 512
+  },
+  {
+    "_id": "iron-heel-kolaritsch",
+    "title": "KATHARINA KOLARITSCH · FEMINISM & ART",
+    "imageUrl": "/assets/iron-heel/kolaritsch-768.jpg",
+    "fileUrl": "/the-iron-heel",
+    "width": 768,
+    "height": 512
+  },
+  {
+    "_id": "iron-heel-theweleit",
+    "title": "KLAUS THEWELEIT · THE MALE FANTASY",
+    "imageUrl": "/assets/iron-heel/theweleit-768.jpg",
+    "fileUrl": "/the-iron-heel",
+    "width": 768,
+    "height": 512
+  },
+  {
+    "_id": "iron-heel-michel",
+    "title": "LOUISE MICHEL · THE COMMUNE LIVES",
+    "imageUrl": "/assets/iron-heel/michel-768.jpg",
+    "fileUrl": "/the-iron-heel",
+    "width": 768,
+    "height": 512
+  },
+  {
+    "_id": "iron-heel-phoenix",
+    "title": "PHOENIX · TRANSFORMATION AND RENEWAL",
+    "imageUrl": "/assets/iron-heel/phoenix-768.jpg",
+    "fileUrl": "/the-iron-heel",
+    "width": 768,
+    "height": 512
+  },
+  {
+    "_id": "iron-heel-revolutionary-manifesto",
+    "title": "MANIFESTO FOR AN INDEPENDENT REVOLUTIONARY ART",
+    "imageUrl": "/assets/iron-heel/revolutionary-manifesto-768.jpg",
+    "fileUrl": "/the-iron-heel",
+    "width": 768,
+    "height": 512
+  },
+  {
+    "_id": "iron-heel-revolutionary-art",
+    "title": "MANIFESTO FOR AN INDEPENDENT REVOLUTIONARY ART",
+    "imageUrl": "/assets/iron-heel/revolutionary-art-768.jpg",
+    "fileUrl": "/the-iron-heel",
+    "width": 768,
+    "height": 512
+  },
+  {
+    "_id": "iron-heel-fassbinder",
+    "title": "RAINER WERNER FASSBINDER · CINEMA AGAINST COMPLACENCY",
+    "imageUrl": "/assets/iron-heel/fassbinder-768.jpg",
+    "fileUrl": "/the-iron-heel",
+    "width": 768,
+    "height": 512
+  },
+  {
+    "_id": "iron-heel-baudrillard",
+    "title": "JEAN BAUDRILLARD · SIMULACRA AND SIMULATION",
+    "imageUrl": "/assets/iron-heel/baudrillard-768.jpg",
+    "fileUrl": "/the-iron-heel",
+    "width": 768,
+    "height": 512
+  },
+  {
+    "_id": "iron-heel-benjamin",
+    "title": "WALTER BENJAMIN · THE WORK OF ART",
+    "imageUrl": "/assets/iron-heel/benjamin-768.jpg",
+    "fileUrl": "/the-iron-heel",
+    "width": 768,
+    "height": 512
   }
 ]

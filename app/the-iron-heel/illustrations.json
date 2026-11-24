@@ -1,0 +1,156 @@
+[
+  {
+    "id": "armageddon",
+    "chapter": 1,
+    "after": 5,
+    "caption": "ARMAGEDDON",
+    "href": "https://en.wikipedia.org/wiki/Armageddon"
+  },
+  {
+    "id": "apocalypse",
+    "chapter": 2,
+    "after": 8,
+    "caption": "APOCALYPSIS",
+    "href": "https://en.wikipedia.org/wiki/Apocalypse"
+  },
+  {
+    "id": "london",
+    "chapter": 4,
+    "after": 4,
+    "caption": "JACK LONDON · THE IRON HEEL",
+    "href": "https://en.wikipedia.org/wiki/The_Iron_Heel"
+  },
+  {
+    "id": "orwell",
+    "chapter": 5,
+    "after": 5,
+    "caption": "GEORGE ORWELL · 1984",
+    "href": "https://en.wikipedia.org/wiki/Nineteen_Eighty-Four"
+  },
+  {
+    "id": "huxley-conditioning",
+    "chapter": 5,
+    "after": 10,
+    "caption": "ALDOUS HUXLEY · BRAVE NEW WORLD",
+    "href": "https://en.wikipedia.org/wiki/Brave_New_World"
+  },
+  {
+    "id": "parasite",
+    "chapter": 6,
+    "after": 6,
+    "caption": "BONG JOON-HO · PARASITE",
+    "href": "https://en.wikipedia.org/wiki/Parasite_(2019_film)"
+  },
+  {
+    "id": "baudrillard",
+    "chapter": 7,
+    "after": 6,
+    "caption": "JEAN BAUDRILLARD · SIMULACRA AND SIMULATION",
+    "href": "https://en.wikipedia.org/wiki/Simulacra_and_Simulation"
+  },
+  {
+    "id": "huxley-consumption",
+    "chapter": 8,
+    "after": 12,
+    "caption": "ALDOUS HUXLEY · BRAVE NEW WORLD",
+    "href": "https://en.wikipedia.org/wiki/Brave_New_World"
+  },
+  {
+    "id": "debord",
+    "chapter": 10,
+    "after": 10,
+    "caption": "GUY DEBORD · THE SOCIETY OF THE SPECTACLE",
+    "href": "https://en.wikipedia.org/wiki/The_Society_of_the_Spectacle"
+  },
+  {
+    "id": "trotsky-art",
+    "chapter": 12,
+    "after": 6,
+    "caption": "LEON TROTSKY · ART AND RESISTANCE",
+    "href": "https://en.wikipedia.org/wiki/Literature_and_Revolution"
+  },
+  {
+    "id": "revolutionary-manifesto",
+    "chapter": 12,
+    "after": 20,
+    "caption": "MANIFESTO FOR AN INDEPENDENT REVOLUTIONARY ART",
+    "href": "https://en.wikipedia.org/wiki/Manifesto_for_an_Independent_Revolutionary_Art"
+  },
+  {
+    "id": "michel",
+    "chapter": 13,
+    "after": 5,
+    "caption": "LOUISE MICHEL · THE COMMUNE LIVES",
+    "href": "https://en.wikipedia.org/wiki/Louise_Michel"
+  },
+  {
+    "id": "kolaritsch",
+    "chapter": 13,
+    "after": 13,
+    "caption": "KATHARINA KOLARITSCH · FEMINISM & ART",
+    "href": "https://en.wikipedia.org/wiki/Feminist_art"
+  },
+  {
+    "id": "theweleit",
+    "chapter": 15,
+    "after": 4,
+    "caption": "KLAUS THEWELEIT · THE MALE FANTASY",
+    "href": "https://en.wikipedia.org/wiki/Klaus_Theweleit"
+  },
+  {
+    "id": "maeuler",
+    "chapter": 15,
+    "after": 10,
+    "caption": "DIE MÄULER AUF!",
+    "href": "https://en.wikipedia.org/wiki/Propaganda"
+  },
+  {
+    "id": "trotsky-fascism",
+    "chapter": 15,
+    "after": 18,
+    "caption": "LEON TROTSKY · FASCISM",
+    "href": "https://www.marxists.org/archive/trotsky/works/1944/1944-fas.htm"
+  },
+  {
+    "id": "huxley-simulation",
+    "chapter": 16,
+    "after": 12,
+    "caption": "ALDOUS HUXLEY · BRAVE NEW WORLD",
+    "href": "https://en.wikipedia.org/wiki/Brave_New_World"
+  },
+  {
+    "id": "brecht",
+    "chapter": 18,
+    "after": 5,
+    "caption": "BERTOLT BRECHT · THE THEATRE OF RESISTANCE",
+    "href": "https://en.wikipedia.org/wiki/Epic_theatre"
+  },
+  {
+    "id": "godard",
+    "chapter": 18,
+    "after": 13,
+    "caption": "GODARD · CINEMA AS A POLITICAL WEAPON",
+    "href": "https://en.wikipedia.org/wiki/Dziga_Vertov_Group"
+  },
+  {
+    "id": "fassbinder",
+    "chapter": 18,
+    "after": 22,
+    "caption": "RAINER WERNER FASSBINDER · CINEMA AGAINST COMPLACENCY",
+    "href": "https://en.wikipedia.org/wiki/Rainer_Werner_Fassbinder"
+  },
+  {
+    "id": "benjamin",
+    "chapter": 19,
+    "after": 16,
+    "caption": "WALTER BENJAMIN · THE WORK OF ART",
+    "href": "https://en.wikipedia.org/wiki/The_Work_of_Art_in_the_Age_of_Mechanical_Reproduction"
+  },
+  {
+    "id": "revolutionary-art",
+    "chapter": 20,
+    "after": 35,
+    "caption": "MANIFESTO FOR AN INDEPENDENT REVOLUTIONARY ART",
+    "href": "https://en.wikipedia.org/wiki/Manifesto_for_an_Independent_Revolutionary_Art"
+  }
+]

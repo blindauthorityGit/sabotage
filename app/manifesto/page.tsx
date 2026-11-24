@@ -85,6 +85,7 @@ export default async function Manifesto({searchParams}: {searchParams: Promise<{
       <footer className="manifesto-closing">
         <img className="manifesto-fist" src="/assets/sabotage-fist.webp" alt="" width={640} height={827} loading="lazy"/>
         {closing.map(line => <span key={line}>{line}</span>)}
+        <Link className="textlink" href={languageHref('/the-iron-heel', lang)}>THE IRON HEEL ↗</Link>
         <Link className="textlink" href={languageHref('/#about', lang)}>← {manifestoTitles[lang].back}</Link>
       </footer>
     </main>

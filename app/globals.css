@@ -870,3 +870,189 @@ body > footer a {
 .press-articles p {
   font-size: .9rem;
 }
+
+.wear-shop {
+  margin-top: clamp(32px, 5vw, 72px);
+  min-width: 0;
+}
+
+.wear-shop-frame {
+  display: block;
+  width: 100%;
+  height: 1100px;
+  height: clamp(700px, 85vh, 1200px);
+  border: 0;
+  background: #fff;
+}
+
+/* THE IRON HEEL: long-form typography within the SABOTAGE palette. */
+.iron-heel {
+  --iron-gutter: clamp(24px, 7vw, 112px);
+  background: var(--coal);
+}
+.iron-hero {
+  padding: clamp(40px, 6vw, 96px) var(--iron-gutter) clamp(56px, 8vw, 120px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr);
+  align-items: end;
+  gap: clamp(32px, 5vw, 80px);
+}
+.iron-hero-heading { position: relative; min-width: 0; }
+.iron-hero h1 {
+  position: relative;
+  z-index: 1;
+  white-space: normal;
+  font: 900 clamp(100px, 15vw, 248px)/.78 var(--font-display);
+  letter-spacing: -.035em;
+  margin: 0;
+}
+.iron-hero h1 span { display: block; }
+.iron-hero h1 span:first-child {
+  font: 700 clamp(18px, 2.5vw, 36px)/1.2 var(--font-text);
+  letter-spacing: .45em;
+  margin: 0 0 20px 4px;
+}
+.iron-hero h1 span:last-child {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--red);
+  padding: 12px 0 6px;
+}
+.iron-question {
+  position: absolute;
+  right: 0;
+  bottom: -16px;
+  font: 900 clamp(140px, 26vw, 420px)/.8 var(--font-display);
+  color: var(--red);
+  opacity: .15;
+  pointer-events: none;
+}
+.iron-hero-copy { padding-bottom: 8px; }
+.iron-hero-copy > p { line-height: 1.65; max-width: 45ch; }
+.iron-hero-copy .iron-lead {
+  text-transform: uppercase;
+  font-size: clamp(21px, 2.5vw, 36px);
+  line-height: 1.2;
+  font-weight: 700;
+  margin: 0 0 28px;
+}
+.iron-hero-copy .textlink { display: inline-block; margin-top: 20px; }
+.iron-contents {
+  padding: 24px var(--iron-gutter);
+  border-block: 1px solid var(--muted);
+}
+.iron-contents summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: .85rem;
+  letter-spacing: .1em;
+  padding: 12px 0;
+}
+.iron-contents summary span { color: var(--red); margin-left: 16px; }
+.iron-contents nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 32px;
+  padding: 24px 0;
+}
+.iron-contents nav a {
+  display: flex;
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid #666;
+  font-size: .8rem;
+  line-height: 1.5;
+  font-weight: 700;
+}
+.iron-contents nav a span { color: var(--red); font-variant-numeric: tabular-nums; }
+.iron-contents a:hover { color: var(--red); }
+.iron-chapter {
+  position: relative;
+  padding: clamp(48px, 8vw, 120px) var(--iron-gutter);
+  border-bottom: 1px solid #666;
+  scroll-margin-top: 160px;
+}
+.iron-chapter-heading {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(16px, 3vw, 48px);
+}
+.iron-chapter-number {
+  color: var(--red);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .15em;
+  writing-mode: vertical-rl;
+  border-top: 2px solid currentColor;
+  padding-top: 12px;
+}
+.iron-chapter h2 {
+  font: 900 clamp(34px, 5.8vw, 88px)/.98 var(--font-display);
+  letter-spacing: -.02em;
+  max-width: 22ch;
+  overflow-wrap: break-word;
+}
+.iron-prose {
+  max-width: 67ch;
+  margin: clamp(28px, 4vw, 56px) 0 0 clamp(0px, 7vw, 112px);
+  font-size: clamp(16px, 1.35vw, 19px);
+  line-height: 1.7;
+}
+.iron-chapter:nth-of-type(even) .iron-prose { margin-left: auto; }
+.iron-prose p { margin: 0 0 1.2em; }
+.iron-beats { margin: 1.5em 0; padding-left: 20px; border-left: 2px solid var(--red); }
+.iron-beats p { margin: .25em 0; }
+.iron-name { font-weight: 700; }
+.iron-keyword { color: var(--red); text-transform: uppercase; font-weight: 700; }
+.iron-prose .iron-statement {
+  color: var(--red);
+  font: 900 clamp(26px, 3.7vw, 60px)/1.05 var(--font-display);
+  letter-spacing: -.015em;
+  margin: 1.2em 0 .8em;
+  max-width: 24ch;
+}
+.iron-chapter-impact {
+  background: #f7f7f5;
+  color: var(--coal);
+  border-bottom-color: var(--coal);
+}
+.iron-chapter-impact h2 { max-width: 18ch; }
+.iron-related { display: flex; flex-wrap: wrap; gap: 24px 32px; margin-top: 32px; }
+.iron-related a { font-size: .85rem; line-height: 1.5; }
+.iron-references .iron-prose { font-size: .95rem; }
+.iron-references .iron-statement { font-size: clamp(22px, 2.5vw, 36px); }
+.iron-closing {
+  display: block;
+  padding: 40px var(--iron-gutter);
+  background: var(--black);
+}
+.iron-closing p { font-size: .8rem; }
+#iron-top { scroll-margin-top: 160px; }
+@media (max-width: 1500px) {
+  .topbar { flex-wrap: wrap; }
+  .topbar nav { order: 3; width: 100%; overflow-x: auto; flex-wrap: nowrap; padding: 8px 0; }
+  .topbar nav a { white-space: nowrap; }
+}
+@media (max-width: 760px) {
+  .iron-hero { grid-template-columns: minmax(0, 1fr); }
+  .iron-hero h1 { font-size: clamp(100px, 29vw, 200px); }
+  .iron-question { right: 8%; }
+  .iron-contents nav { grid-template-columns: minmax(0, 1fr); }
+  .iron-chapter-heading { grid-template-columns: 20px minmax(0, 1fr); gap: 12px; }
+  .iron-prose, .iron-chapter:nth-of-type(even) .iron-prose { margin-left: 0; }
+  .iron-prose .iron-statement { overflow-wrap: break-word; }
+}
+
+/* Preserve the complete lettering and composition of the essay collages. */
+.iron-illustration { width: 50%; max-width: 550px; margin: clamp(32px, 5vw, 72px) auto; }
+.iron-illustration img { display: block; width: 100%; height: auto; }
+.iron-illustration figcaption { display: flex; gap: 12px; margin-top: 14px; font-size: .7rem; line-height: 1.6; font-weight: 700; letter-spacing: .08em; }
+.iron-illustration figcaption span { color: var(--red); }
+.iron-segment + .iron-segment .iron-prose { margin-top: 32px; }
+
+.iron-illustration figcaption { flex-wrap: wrap; justify-content: space-between; }
+.iron-illustration figcaption > span { color: inherit; }
+.iron-illustration figcaption a { color: var(--red); text-decoration: underline; text-underline-offset: 4px; }
+.iron-illustration figcaption a:hover { text-decoration-thickness: 2px; }
+
+.iron-prose .iron-quote-block { color: var(--red); font: 900 clamp(34px, 5.8vw, 88px)/.98 var(--font-display); letter-spacing: -.02em; max-width: none; margin: 1em 0; overflow-wrap: break-word; }
