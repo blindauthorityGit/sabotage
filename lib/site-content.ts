@@ -1,3 +1,4 @@
+import {corruptionNews} from './corruption-news';
 import {ironHeelNews} from './iron-heel-news';
 import {cache} from 'react';
 import {normalizeBandName} from './band-name';
@@ -7,6 +8,21 @@ import {acousticCostumesNews, coldFragmentsNews, emmoBizNews, enOrdreNews, godde
 import {releaseArtworkKey, withCoverFallback} from './release-artwork';
 
 const catalogueStreaming: Readonly<Record<string, Link[]>> = {
+  'schlager': [
+    {label: 'Apple Music', url: 'https://music.apple.com/de/album/schlager-single/6838246911', kind: 'stream', enabled: true},
+    {label: 'Spotify', url: 'https://open.spotify.com/intl-de/album/7KMcIuIqFqAh0f9Ssa42cq', kind: 'stream', enabled: true},
+    {label: 'Amazon Music', url: 'https://amazon.de/music/player/albums/B0HSNPXXLZ', kind: 'stream', enabled: true},
+  ],
+  'tumulte': [
+    {label: 'Apple Music', url: 'https://music.apple.com/de/album/tumulte/6838247974', kind: 'stream', enabled: true},
+    {label: 'Amazon Music', url: 'https://amazon.de/music/player/albums/B0HSNMPCWV', kind: 'stream', enabled: true},
+    {label: 'Spotify', url: 'https://open.spotify.com/intl-de/album/0AkN97xVb6ajCUQz4AitWr', kind: 'stream', enabled: true},
+  ],
+  'sexploitation-cinema': [
+    {label: 'Apple Music', url: 'https://music.apple.com/de/album/sexploitation-cinema/6836268174', kind: 'stream', enabled: true},
+    {label: 'Amazon Music', url: 'https://amazon.de/music/player/albums/B0HS4FHL6M', kind: 'stream', enabled: true},
+    {label: 'Spotify', url: 'https://open.spotify.com/intl-de/album/5hXGN9JzEOG9R6arBbWm1a', kind: 'stream', enabled: true},
+  ],
   goddess: [
     {label: 'Apple Music', url: 'https://music.apple.com/de/album/goddess-ep/6835804170', kind: 'stream', enabled: true},
     {label: 'Amazon Music', url: 'https://amazon.de/music/player/albums/B0HRZ7MY2N', kind: 'stream', enabled: true},
@@ -140,7 +156,7 @@ function connectReleases(page: Page, releases: Awaited<ReturnType<typeof getRele
     if (module._type !== 'module_newsGrid') return module;
 
     const news = module.newsRefs ?? [];
-    const localNews = [ironHeelNews, goneNews, acousticCostumesNews, tumulteNews, schlagerNews, sexploitationCinemaNews, goddessNews, enOrdreNews, orageRemixNews, subCultureNews, emmoBizNews, theFloodNews, memeNews, monCoeurNews, coldFragmentsNews, secretTracksNews].filter(entry => !news.some(item =>
+    const localNews = [corruptionNews, ironHeelNews, goneNews, acousticCostumesNews, tumulteNews, schlagerNews, sexploitationCinemaNews, goddessNews, enOrdreNews, orageRemixNews, subCultureNews, emmoBizNews, theFloodNews, memeNews, monCoeurNews, coldFragmentsNews, secretTracksNews].filter(entry => !news.some(item =>
       item._id === entry._id || (item.date === entry.date &&
         normalizeBandName(item.title.trim()).replace(/:$/, '').toUpperCase() === normalizeBandName(entry.title).replace(/:$/, '').toUpperCase())
     ));
