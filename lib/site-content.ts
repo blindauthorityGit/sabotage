@@ -1,3 +1,4 @@
+import {operaVillageNews} from './opera-village-news';
 import {enrichRelease} from './release-metadata';
 import {almaMinuitRemixNews} from './alma-minuit-remix-news';
 import {corruptionNews} from './corruption-news';
@@ -158,7 +159,7 @@ function connectReleases(page: Page, releases: Awaited<ReturnType<typeof getRele
     if (module._type !== 'module_newsGrid') return module;
 
     const news = module.newsRefs ?? [];
-    const localNews = [almaMinuitRemixNews, corruptionNews, ironHeelNews, goneNews, acousticCostumesNews, tumulteNews, schlagerNews, sexploitationCinemaNews, goddessNews, enOrdreNews, orageRemixNews, subCultureNews, emmoBizNews, theFloodNews, memeNews, monCoeurNews, coldFragmentsNews, secretTracksNews].filter(entry => !news.some(item =>
+    const localNews = [operaVillageNews, almaMinuitRemixNews, corruptionNews, ironHeelNews, goneNews, acousticCostumesNews, tumulteNews, schlagerNews, sexploitationCinemaNews, goddessNews, enOrdreNews, orageRemixNews, subCultureNews, emmoBizNews, theFloodNews, memeNews, monCoeurNews, coldFragmentsNews, secretTracksNews].filter(entry => !news.some(item =>
       item._id === entry._id || (item.date === entry.date &&
         normalizeBandName(item.title.trim()).replace(/:$/, '').toUpperCase() === normalizeBandName(entry.title).replace(/:$/, '').toUpperCase())
     ));
