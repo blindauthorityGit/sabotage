@@ -4,6 +4,7 @@ import DetailHeader from '../../../components/DetailHeader';
 import StructuredData from '../../../components/StructuredData';
 import {credits, roles} from '../../archive/catalogue';
 import archiveData from '../../../lib/archive-data.json';
+import type {Track} from '../../../lib/content';
 import {getDetails} from '../../../lib/detail-content';
 import {contentSlug, newsPath, relatedReleases, releasePath} from '../../../lib/detail-paths';
 import {languageHref, readLanguage, tr} from '../../../lib/language';
@@ -14,7 +15,7 @@ import {translateText} from '../../../lib/translations';
 type Props = SearchProps & {params: Promise<{slug: string}>};
 
 function releaseCredits(slug: string) {
-  return credits.filter(([, release]) => release.split(/ · | \/ /).some(part => contentSlug(part) === slug));
+  return credits.filter(([, release]) => release.split(/ · | \/ /).some(part => contentSlug(part.replace(/\s*\(\d{4}\)/g, '')) === slug));
 }
 
 export async function generateMetadata({params, searchParams}: Props) {
@@ -44,7 +45,7 @@ export default async function ReleasePage({params, searchParams}: Props) {
   const description = normalizeReleaseTitle(release.description?.[lang] || translateText(lang, release.description?.en || release.description?.de || ''));
   const matchingCredits = releaseCredits(slug);
   const archiveTracks = archiveData.tracks.filter(track => contentSlug(track.release) === slug);
-  const tracks = release.tracklist?.length ? release.tracklist : archiveTracks.map(track => ({
+  const tracks: Track[] = release.tracklist?.length ? release.tracklist : archiveTracks.map(track => ({
     title: track.version ? `${track.title} (${track.version})` : track.title,
   }));
   const articles = Array.from(news).filter(([key]) => relatedReleases[key]?.includes(slug));
@@ -79,15 +80,37 @@ export default async function ReleasePage({params, searchParams}: Props) {
       label={release.category === 'current' ? 'RELEASES' : 'BACK CATALOGUE'} title={title}/>
     <div className="manifesto-prose release-detail">
       {release.coverUrl && <img className="release-detail-cover" src={release.coverUrl} alt={title}/>}
-      {release.originalReleaseDate && <p>{tr(lang, 'Original release', 'Erstveröffentlichung', 'Sortie originale', 'Lanzamiento original')} · <time dateTime={release.originalReleaseDate}>{release.originalReleaseDate}</time></p>}
-      {release.digitalReReleaseDate && <p>{tr(lang, 'Digital re-release', 'Digitale Wiederveröffentlichung', 'Réédition numérique', 'Reedición digital')} · <time dateTime={release.digitalReReleaseDate}>{release.digitalReReleaseDate}</time></p>}
-      {release.label && <p>{release.labelUrl ? <a href={release.labelUrl}>{release.label} ↗</a> : release.label}</p>}
+      <dl className="release-metadata">
+        <dt>{tr(lang, 'Original release', 'Erstveröffentlichung', 'Sortie originale', 'Lanzamiento original')}</dt><dd>{release.originalReleaseDate || tr(lang, 'Not yet confirmed', 'Noch nicht bestätigt', 'Non confirmé', 'Sin confirmar')}</dd>
+        <dt>{tr(lang, 'Digital release', 'Digitale Veröffentlichung', 'Sortie numérique', 'Lanzamiento digital')}</dt><dd>{release.digitalReReleaseDate || tr(lang, 'Not yet confirmed', 'Noch nicht bestätigt', 'Non confirmé', 'Sin confirmar')}</dd>
+        <dt>{tr(lang, 'Original label', 'Original-Label', 'Label original', 'Sello original')}</dt><dd>{release.originalLabel || tr(lang, 'Not yet confirmed', 'Noch nicht bestätigt', 'Non confirmé', 'Sin confirmar')}</dd>
+        <dt>{tr(lang, 'Digital label', 'Digitales Label', 'Label numérique', 'Sello digital')}</dt><dd>{release.label || tr(lang, 'Not yet confirmed', 'Noch nicht bestätigt', 'Non confirmé', 'Sin confirmar')}</dd>
+      </dl>
+      {release.metadataNote?.[lang] && <p>{release.metadataNote[lang]}</p>}
       {description && <div className="release-description">{description.split('\n\n').map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>}
-      {release.links?.filter(link => link.enabled && link.url).map(link =>
-        <p key={link.url}><a className="textlink" href={link.url}>{translateText(lang, link.label)} ↗</a></p>)}
-      {!!tracks.length && <section><h2>TRACKLIST</h2><ol>{tracks.map((track, index) => <li key={index}>{track.title}</li>)}</ol></section>}
-      {!!matchingCredits.length && <section><h2>CREDITS</h2><ul>{matchingCredits.map(([name, work, role]) =>
-        <li key={`${name}:${work}:${role}`}><strong>{name}</strong> · {roles[role][lang]}<br/>{work}</li>)}</ul></section>}
+      {(['stream', 'download', 'other'] as const).map(kind => {
+        const links = release.links?.filter(link => link.enabled !== false && link.url &&
+          (kind === 'download' ? link.kind === 'download' || /bandcamp/i.test(link.url)
+            : kind === 'stream' ? link.kind === 'stream' && !/bandcamp/i.test(link.url)
+            : link.kind !== 'stream' && link.kind !== 'download' && !/bandcamp/i.test(link.url))) ?? [];
+        if (kind === 'other' && !links.length) return null;
+        return <section key={kind}><h2>{kind === 'stream' ? 'STREAMING' : kind === 'download' ? 'DOWNLOADS' : 'LINKS'}</h2>
+          {links.length ? links.map(link => <p key={link.url}><a className="textlink" href={link.url}>{translateText(lang, link.label)} ↗</a></p>)
+            : kind !== 'other' && <p>{tr(lang, 'No verified link available yet.', 'Noch kein bestätigter Link verfügbar.', 'Aucun lien confirmé disponible.', 'Aún no hay un enlace confirmado.')}</p>}
+        </section>;
+      })}
+      <section><h2>TRACKLIST</h2>{tracks.length ? <ol>{tracks.map((track, index) => <li key={index}>{track.title}
+        {track.duration && <> · <span>{track.duration}</span></>}
+        {track.bandcampUrl && <> · <a href={track.bandcampUrl} aria-label={`${track.title} · Bandcamp`}>Bandcamp ↗</a></>}
+      </li>)}</ol> : <p>{tr(lang, 'Tracklist not yet verified for this edition.', 'Tracklist dieser Ausgabe noch nicht bestätigt.', 'Liste des titres de cette édition non confirmée.', 'Lista de temas de esta edición sin confirmar.')}</p>}</section>
+      <section><h2>CREDITS</h2>
+        {release.creditText && <p style={{whiteSpace: 'pre-line'}}>{release.creditText}</p>}
+        {!!matchingCredits.length && <ul>{matchingCredits.map(([name, work, role]) =>
+          <li key={`${name}:${work}:${role}`}><strong>{name}</strong> · {roles[role][lang]}<br/>{work}</li>)}</ul>}
+        {!release.creditText && !matchingCredits.length && <p>{tr(lang, 'Credits not yet verified.', 'Credits noch nicht bestätigt.', 'Crédits non confirmés.', 'Créditos sin confirmar.')}</p>}
+      </section>
+      {!!release.sources?.length && <details><summary>{tr(lang, 'Sources', 'Quellen', 'Sources', 'Fuentes')}</summary><ul>{release.sources.map(source =>
+        <li key={source.url}><a href={source.url}>{source.label} ↗</a></li>)}</ul></details>}
       {articles.length > 0 && <section><h2>NEWS</h2><ul>{articles.map(([key, item]) =>
         <li key={key}><a className="textlink" href={languageHref(newsPath(item), lang)}>{normalizeReleaseTitle(item.title)} →</a></li>)}</ul></section>}
       {historyLink && <p><a className="textlink" href={languageHref('/archive/history#' + historyLink.anchor, lang)}>

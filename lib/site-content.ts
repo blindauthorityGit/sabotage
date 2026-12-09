@@ -1,3 +1,4 @@
+import {enrichRelease} from './release-metadata';
 import {almaMinuitRemixNews} from './alma-minuit-remix-news';
 import {corruptionNews} from './corruption-news';
 import {ironHeelNews} from './iron-heel-news';
@@ -171,5 +172,8 @@ export const getSiteContent = cache(async () => {
   const [cmsPage, settings, releases] = await Promise.all([getHome(), getSettings(), getReleases()]);
   const basePage = cmsPage?.modules?.length ? cmsPage : fallbackPage;
   const page = connectReleases(basePage, releases, basePage === fallbackPage);
-  return {page, settings, releases};
+  return {page: {...page, modules: page.modules.map(module => ({...module,
+    releaseRef: module.releaseRef ? enrichRelease(module.releaseRef) : undefined,
+    releaseRefs: module.releaseRefs?.map(enrichRelease),
+  }))}, settings, releases: releases.map(enrichRelease)};
 });

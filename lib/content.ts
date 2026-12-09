@@ -3,7 +3,7 @@ import {createClient} from 'next-sanity';
 export type Link = {label: string; url?: string; kind?: string; enabled?: boolean};
 export type Localized = {de?: string; en?: string; fr?: string; es?: string};
 export type Edition = {format?: string; color?: string; quantity?: number; date?: string; links?: Link[]};
-export type Track = {number?: number; title: string; duration?: string};
+export type Track = {number?: number; title: string; duration?: string; bandcampUrl?: string};
 export type Release = {
   _id: string;
   title: string;
@@ -12,6 +12,10 @@ export type Release = {
   category?: string;
   label?: string;
   labelUrl?: string;
+  originalLabel?: string;
+  creditText?: string;
+  sources?: Link[];
+  metadataNote?: Localized;
   releaseStatus?: string;
   originalReleaseDate?: string;
   digitalReReleaseDate?: string;

@@ -1,3 +1,4 @@
+import {enrichRelease} from './release-metadata';
 import {cache} from 'react';
 import type {NewsItem, Release} from './content';
 import {newsSlug, releaseSlug} from './detail-paths';
@@ -27,7 +28,7 @@ export const getDetails = cache(async () => {
     releases: indexBySlug([
       ...modules.flatMap(module => module.releaseRefs ?? []),
       ...releases.map(withCoverFallback),
-      ...archiveReleases,
+      ...archiveReleases.map(enrichRelease),
     ], releaseSlug),
   };
 });

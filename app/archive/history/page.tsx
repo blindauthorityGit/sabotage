@@ -26,6 +26,10 @@ export default async function History({searchParams}: {searchParams: Promise<{la
     <>
     <SiteHeader lang={lang} path="/archive/history"/>
     <main className="site-content manifesto network-archive" lang={lang}>
+      <section className="manifesto-prose"><h2>BANDCAMP · REMIXES &amp; COLLABORATIONS</h2>
+        <p>DISTORTED REALITY · FEAR (SABOTAGE QCQC? REMIX) · <a href="https://distortedrealityband.bandcamp.com/track/fear-remix-by-sabotage-qcqc">EU VERSION ↗</a> · <a href="https://distortedrealityband.bandcamp.com/track/fear-remix-by-sabotage-qcqc-2">US VERSION ↗</a></p>
+        <p>ANGST POP · VIVA TA VIE (APOPTYGMA BERZERK REMIX) · ISABELLE GERNAND · <a href="https://angstpop.bandcamp.com/track/viva-ta-vie-apoptygma-berzerk-remix">1995 ↗</a> · <a href="https://angstpop.bandcamp.com/track/viva-ta-vie-apoptygma-berzerk-remix-feat-isabelle-gernand-of-sabotage-q-c-q-c-nude">ØDIPUS REX 2012 ↗</a></p>
+      </section>
       <header className="manifesto-header">
         <Link className="textlink" href={languageHref('/#archive', lang)}>← ARCHIVE GRID</Link>
           <p className="eyebrow">SABOTAGE QCQC?</p>

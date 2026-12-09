@@ -7,6 +7,7 @@ const menu = [
   ['ARCHIVE', '/#archive'],
   ['HISTORY', '/archive/history'],
   ['NEWS', '/#news'],
+  ['PROMO', '/promo'],
   ['ABOUT', '/#about'],
   ['MANIFESTO', '/manifesto'],
   ['THE IRON HEEL', '/the-iron-heel'],

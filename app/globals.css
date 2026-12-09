@@ -1100,3 +1100,13 @@ body > footer a {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Release reference data stays readable alongside archival artwork. */
+.release-metadata { display: grid; grid-template-columns: minmax(9rem, 1fr) 2fr; gap: .5rem 1.5rem; }
+.release-metadata dt { font-weight: 700; }
+.release-metadata dd { margin: 0; }
+@media (max-width: 600px) { .release-metadata { grid-template-columns: 1fr; gap: .25rem; } .release-metadata dd { margin-bottom: .75rem; } }
+
+.promo-login { display: grid; gap: 1rem; max-width: 32rem; margin: 2rem 0; }
+.promo-login input { padding: .9rem; font: inherit; border: 1px solid currentColor; background: transparent; color: inherit; width: 100%; }
+.promo-login button { justify-self: start; color: inherit; }
