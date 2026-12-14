@@ -1092,9 +1092,9 @@ body > footer a {
   .btn:active { transform: translateY(2px) scale(.98); }
 }
 /* Native image cursor stays responsive and requires no pointer-tracking script. */
-@media (hover: hover) and (pointer: fine) {
-  html, body, body * {
-    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='7' fill='%23e02040' stroke='%23000000' stroke-width='2'/%3E%3C/svg%3E") 10 10, auto;
+@media (any-pointer: fine) {
+  html, body, body *, body *::before, body *::after {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='7' fill='%23e02040' stroke='%23000000' stroke-width='2'/%3E%3C/svg%3E") 10 10, url("/assets/sabotage-cursor.png") 10 10, auto !important;
   }
 }
 @media (prefers-reduced-motion: reduce) {
