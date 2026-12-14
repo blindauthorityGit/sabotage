@@ -1,7 +1,7 @@
 import type {Language} from '../../lib/language';
 
 type Copy = Record<Language, string>;
-type Chapter = {title: string; outro?: Copy; entries: {title: string; copy: Copy | string; id?: string; releases?: string[]}[]};
+type Chapter = {title: string; outro?: Copy; entries: {title: string; copy: Copy | string; id?: string; links?: {label: string; url: string}[]; releases?: string[]}[]};
 
 export const collaborationsIntro: Copy = {
   en: 'From the European electronic underground of the early 1990s to contemporary productions, SABOTAGE QCQC? has worked with musicians, producers, remixers, photographers and visual artists. Connections from Belgian EBM and the Italian electronic underground to Chicago industrial and contemporary electronic music have shaped the band’s sound and visual identity for more than three decades.',
@@ -58,7 +58,14 @@ export const collaborations: Chapter[] = [
     {title: 'KRIEG-B', copy: 'COLD FRAGMENTS — SABOTAGE QCQC? remix'},
     {title: 'ALMA MINUIT', copy: 'MON CŒUR — AUBE Mix\nMÉMÉ (feat. SALVA V.) — Dance Version\nPARIS N’EST PAS À VENDRE — ORAGE Remix'},
     {title: 'LACRIMOSA', copy: 'NOT EVERY PAIN HURTS — SABOTAGE QCQC? remix · DURCH NACHT UND FLUT (2002)'},
-    {title: 'DISTORTED REALITY', copy: 'FEAR — SABOTAGE QCQC? remix (2003)'},
+    {title: 'DISTORTED REALITY', copy: 'FEAR — SABOTAGE QCQC? remix (2003)', links: [
+      {label: 'BANDCAMP · EU VERSION', url: 'https://distortedrealityband.bandcamp.com/track/fear-remix-by-sabotage-qcqc'},
+      {label: 'BANDCAMP · US VERSION', url: 'https://distortedrealityband.bandcamp.com/track/fear-remix-by-sabotage-qcqc-2'},
+    ]},
+    {title: 'ANGST POP', copy: 'VIVA TA VIE — APOPTYGMA BERZERK remix · Guest vocals: ISABELLE GERNAND', links: [
+      {label: 'BANDCAMP · 1995', url: 'https://angstpop.bandcamp.com/track/viva-ta-vie-apoptygma-berzerk-remix'},
+      {label: 'BANDCAMP · ØDIPUS REX 2012', url: 'https://angstpop.bandcamp.com/track/viva-ta-vie-apoptygma-berzerk-remix-feat-isabelle-gernand-of-sabotage-q-c-q-c-nude'},
+    ]},
     {title: 'OOMPH!', copy: 'KRÜPPEL (Urteil Mix) — SABOTAGE QCQC? remix'},
     {title: 'AIBOFORCEN', copy: {
       en: 'Remix collaboration.',

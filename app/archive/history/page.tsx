@@ -26,10 +26,6 @@ export default async function History({searchParams}: {searchParams: Promise<{la
     <>
     <SiteHeader lang={lang} path="/archive/history"/>
     <main className="site-content manifesto network-archive" lang={lang}>
-      <section className="manifesto-prose"><h2>BANDCAMP · REMIXES &amp; COLLABORATIONS</h2>
-        <p>DISTORTED REALITY · FEAR (SABOTAGE QCQC? REMIX) · <a href="https://distortedrealityband.bandcamp.com/track/fear-remix-by-sabotage-qcqc">EU VERSION ↗</a> · <a href="https://distortedrealityband.bandcamp.com/track/fear-remix-by-sabotage-qcqc-2">US VERSION ↗</a></p>
-        <p>ANGST POP · VIVA TA VIE (APOPTYGMA BERZERK REMIX) · ISABELLE GERNAND · <a href="https://angstpop.bandcamp.com/track/viva-ta-vie-apoptygma-berzerk-remix">1995 ↗</a> · <a href="https://angstpop.bandcamp.com/track/viva-ta-vie-apoptygma-berzerk-remix-feat-isabelle-gernand-of-sabotage-q-c-q-c-nude">ØDIPUS REX 2012 ↗</a></p>
-      </section>
       <header className="manifesto-header">
         <Link className="textlink" href={languageHref('/#archive', lang)}>← ARCHIVE GRID</Link>
           <p className="eyebrow">SABOTAGE QCQC?</p>
@@ -77,11 +73,12 @@ export default async function History({searchParams}: {searchParams: Promise<{la
           <section className="history-collaborations manifesto-prose" key={title}>
             <h3>{title}</h3>
             <dl>
-              {entries.map(({title, copy, id, releases: releaseSlugs}) => (
+              {entries.map(({title, copy, id, links, releases: releaseSlugs}) => (
                 <div key={title} id={id}>
                   <dt>{title}</dt>
                   <dd>
                     {typeof copy === 'string' ? copy : copy[lang]}
+                    {links?.map(link => <p key={link.url}><a className="textlink" href={link.url} target="_blank" rel="noopener noreferrer">{link.label} ↗</a></p>)}
                     {releaseSlugs?.map(slug => {
                       const release = releases.get(slug);
                       return release && <p key={slug}><Link className="textlink" href={languageHref(releasePath(release), lang)}>
