@@ -36,6 +36,7 @@ export default async function History({searchParams}: {searchParams: Promise<{la
           'De la scène cassette underground à un réseau européen d’artistes, de producteurs et de remixeurs.',
           'De la escena underground del casete a una red europea de artistas, productores y remezcladores.'
         )}</p>
+        <Link className="btn primary" href={languageHref('/archive/finds', lang)}>{tr(lang, 'ARCHIVE FINDS', 'FUNDSTÜCKE ENTDECKEN', 'OBJETS D’ARCHIVE', 'HALLAZGOS DEL ARCHIVO')} →</Link>
         <a className="textlink" href="#press-coverage">PRESS COVERAGE ↓</a>
         <a className="btn primary" href="#credits">{tr(lang, 'Search the archive', 'Archiv durchsuchen', 'Rechercher dans les archives', 'Buscar en el archivo')}</a>
       </header>
@@ -56,6 +57,7 @@ export default async function History({searchParams}: {searchParams: Promise<{la
                 'Retrato del grupo en blanco y negro con Marc Werner, Isabelle Gernand y Detlef Weinreich, fotografiados por Bettina Walther.'
               )}/>
             <figcaption lang="en">PromoCard Danse Macabre for TUMULTE release</figcaption>
+            <p><Link className="textlink" href={languageHref('/archive/finds/tumulte-promocard', lang)}>{tr(lang, 'Explore the card’s details', 'Details der Karte entdecken', 'Explorer les détails de la carte', 'Explorar los detalles de la tarjeta')} →</Link></p>
           </figure>
           {tumulte && <p><Link className="textlink" href={languageHref(releasePath(tumulte), lang)}>
             {tr(lang, 'Explore TUMULTE', 'TUMULTE entdecken', 'Découvrir TUMULTE', 'Descubrir TUMULTE')} →

@@ -1,3 +1,4 @@
+import {archiveFindPath, archiveFinds} from '../lib/archive-finds';
 import type {MetadataRoute} from 'next';
 import {getDetails} from '../lib/detail-content';
 import {languageHref, languages} from '../lib/language';
@@ -7,7 +8,7 @@ export const dynamic = 'force-dynamic';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const {news, releases} = await getDetails();
-  const paths = ['/', '/kosmos', '/rework', '/manifesto', '/the-iron-heel', '/archive/history', '/impressum',
+  const paths = ['/', '/archive/finds', ...archiveFinds.map(archiveFindPath), '/kosmos', '/rework', '/manifesto', '/the-iron-heel', '/archive/history', '/impressum',
     ...Array.from(news.keys(), slug => '/news/' + slug),
     ...Array.from(releases.keys(), slug => '/releases/' + slug),
   ];

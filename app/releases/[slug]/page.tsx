@@ -1,3 +1,4 @@
+import {archiveFindPath, archiveFinds} from '../../../lib/archive-finds';
 import ListeningRoom from '../../../components/ListeningRoom';
 import {displayDate} from '../../../lib/release-display';
 import SiteHeader from '../../../components/SiteHeader';
@@ -50,6 +51,7 @@ export default async function ReleasePage({params, searchParams}: Props) {
   const tracks: Track[] = release.tracklist?.length ? release.tracklist : archiveTracks.map(track => ({
     title: track.version ? `${track.title} (${track.version})` : track.title,
   }));
+  const finds = archiveFinds.filter(item => item.release === slug);
   const articles = Array.from(news).filter(([key]) => relatedReleases[key]?.includes(slug));
 
   const historyLinks = {
@@ -114,6 +116,7 @@ export default async function ReleasePage({params, searchParams}: Props) {
       </section>
       {!!release.sources?.length && <details><summary>{tr(lang, 'Sources', 'Quellen', 'Sources', 'Fuentes')}</summary><ul>{release.sources.map(source =>
         <li key={source.url}><a href={source.url}>{source.label} ↗</a></li>)}</ul></details>}
+      {!!finds.length && <section><h2>{tr(lang, 'ARCHIVE FINDS', 'FUNDSTÜCKE', 'OBJETS D’ARCHIVE', 'HALLAZGOS')}</h2><ul>{finds.map(item => <li key={item.id}><a className="textlink" href={languageHref(archiveFindPath(item),lang)}>{item.title} →</a></li>)}</ul></section>}
       {articles.length > 0 && <section><h2>NEWS</h2><ul>{articles.map(([key, item]) =>
         <li key={key}><a className="textlink" href={languageHref(newsPath(item), lang)}>{normalizeReleaseTitle(item.title)} →</a></li>)}</ul></section>}
       {historyLink && <p><a className="textlink" href={languageHref('/archive/history#' + historyLink.anchor, lang)}>
