@@ -33,6 +33,7 @@ export default function ListeningRoom({lang, release}: {lang: Language; release?
     </div>)}</div>
     <audio ref={audio} controls={started} style={started ? undefined : {display: 'none'}} preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} onError={() => setError(true)} aria-label={current.title}/>
     <p className="listening-source"><a href={current.listenUrl} target="_blank" rel="noopener noreferrer">{current.title} · Apple Music ↗</a></p>
+    {!release && <p className="rework-listening-link"><a className="textlink" href={languageHref('/rework', lang)}>ORIGINAL ↔ REWORK · AVAILABLE SOON →</a></p>}
     {error && <p role="alert">{tr(lang, 'This preview is currently unavailable. You can listen via the release links.', 'Diese Hörprobe ist gerade nicht verfügbar. Nutze bitte die Links zum Release.', 'Cet extrait est indisponible. Utilisez les liens de la sortie.', 'Este fragmento no está disponible. Utiliza los enlaces del lanzamiento.')}</p>}
   </section>;
 }

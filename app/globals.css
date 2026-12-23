@@ -1262,3 +1262,17 @@ body > footer a {
 }
 
 .kosmos-list > li.is-open > button { height: auto; }
+
+.rework-page { padding: clamp(24px, 5vw, 72px) clamp(20px, 5vw, 90px) 72px; }
+.rework-header { max-width: 1000px; margin-bottom: 36px; }
+.rework-header h1 { font-size: clamp(54px, 8vw, 112px); white-space: normal; }
+.rework-header > p { max-width: 65ch; line-height: 1.6; }
+.rework-status { display: inline-block; border: 1px solid var(--red); padding: 10px 16px; color: var(--red); font-size: 13px; font-weight: 900; letter-spacing: .12em; }
+.rework-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.rework-card { border: 1px solid #747a74; padding: 24px; background: #252825; }
+.rework-card img { width: min(100%, 220px); height: auto; aspect-ratio: 1; object-fit: cover; margin-bottom: 20px; }
+.rework-card h2 { font-size: clamp(32px, 4vw, 50px); }
+.rework-card .eyebrow { font-size: 11px; line-height: 1.6; }
+.rework-direction { color: var(--red); font-size: 32px; margin: 8px 0; }
+.rework-listening-link { margin-top: 28px; font-size: 14px; }
+@media (max-width: 760px) { .rework-grid { grid-template-columns: 1fr; } .rework-card { padding: 20px; } .rework-card img { width: 100px; float: right; margin: 0 0 16px 16px; } .rework-card h2 { font-size: 36px; } }

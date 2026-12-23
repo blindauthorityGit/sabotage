@@ -7,6 +7,7 @@ const menu = [
   ['ARCHIVE', '/#archive'],
   ['HISTORY', '/archive/history'],
   ['KOSMOS', '/kosmos'],
+  ['REWORK', '/rework'],
   ['NEWS', '/#news'],
   ['PROMO', '/promo'],
   ['ABOUT', '/#about'],
