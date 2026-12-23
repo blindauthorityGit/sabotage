@@ -1,4 +1,7 @@
 "use client";
+import ListeningRoom from './ListeningRoom';
+import Newsletter from './Newsletter';
+import {displayDate, displayStatus} from '../lib/release-display';
 import {useEffect, useRef, useState} from 'react';
 import type {Page,Module,Release,Link,Localized,NewsItem,RandomItem} from '../lib/content';
 import {normalizeReleaseTitle, releaseArtworkKey} from '../lib/release-artwork';
@@ -40,7 +43,7 @@ function ReleaseEditions({release, lang}: {release: Release; lang: Language}) {
         const colorName = color === 'black' ? tr(lang, 'Black', 'Schwarz', 'noir', 'negro')
           : color === 'red' ? tr(lang, 'Red', 'Rot', 'rouge', 'rojo') : edition.color;
         const format = edition.format?.toLowerCase() === 'vinyl' ? tr(lang,'Vinyl','Vinyl','vinyle','vinilo') : edition.format;
-        const label = (lang === 'fr' || lang === 'es'
+        const label = photo ? (color === 'red' ? tr(lang, 'Red vinyl', 'Rotes Vinyl', 'Vinyle rouge', 'Vinilo rojo') : tr(lang, 'Black vinyl', 'Schwarzes Vinyl', 'Vinyle noir', 'Vinilo negro')) : (lang === 'fr' || lang === 'es'
           ? [edition.quantity, format, colorName] : [edition.quantity, colorName, format]).filter(Boolean).join(' ');
 
         return photo ? (
@@ -54,6 +57,11 @@ function ReleaseEditions({release, lang}: {release: Release; lang: Language}) {
               height={photo.height}
               loading="lazy"
             />
+            <a className="btn primary vinyl-order" href={color === 'red'
+              ? 'https://www.emmobizrecords.de/shop/sabotage-no-bottom-no-top-special-edition-voe-15.01.2027/'
+              : 'https://www.emmobizrecords.de/shop/sabotage-no-bottom-no-top-voe-15.01.2027/'} target="_blank" rel="noopener noreferrer">
+              {tr(lang, 'ORDER VINYL', 'VINYL BESTELLEN', 'COMMANDER LE VINYLE', 'PEDIR VINILO')} ↗
+            </a>
           </div>
         ) : <span key={index}>{label}</span>;
       })}
@@ -61,11 +69,11 @@ function ReleaseEditions({release, lang}: {release: Release; lang: Language}) {
   );
 }
 
-function ReleaseCard({release,lang}:{release:Release;lang:Language}){const date=releaseDate(release);return <article className="release-card"><Art url={release.coverUrl} title={normalizeReleaseTitle(release.title)} lang={lang}/><div className="release-card-copy"><small>{normalizeReleaseTitle(release.artist || 'SABOTAGE QCQC?')} / {translateText(lang, release.releaseStatus || 'pending')}{date?` / ${date}`:''}</small><h3><a href={languageHref(releasePath(release), lang)}>{normalizeReleaseTitle(release.title)}</a></h3><p>{release.labelUrl?<a href={release.labelUrl} target="_blank" rel="noopener noreferrer">{release.label} ↗</a>:release.label||''}</p><div className="inline-links">{release.links?.map((l,i)=><External key={i} item={l} lang={lang}/>)}</div></div></article>}
+function ReleaseCard({release,lang,today}:{release:Release;lang:Language;today:string}){const date=releaseDate(release);return <article className="release-card"><Art url={release.coverUrl} title={normalizeReleaseTitle(release.title)} lang={lang}/><div className="release-card-copy"><small>{normalizeReleaseTitle(release.artist || 'SABOTAGE QCQC?')} / {displayStatus(release.releaseStatus, date, today, lang)}{date?` / ${displayDate(date, lang)}`:''}</small><h3><a href={languageHref(releasePath(release), lang)}>{normalizeReleaseTitle(release.title)}</a></h3><p>{release.labelUrl?<a href={release.labelUrl} target="_blank" rel="noopener noreferrer">{release.label} ↗</a>:release.label||''}</p><div className="inline-links">{release.links?.map((l,i)=><External key={i} item={l} lang={lang}/>)}</div></div></article>}
 const emptyNews: NewsItem[] = [];
 
-function NewsSection({items, lang, header}: {
-  items: NewsItem[]; lang: Language; header: React.ReactNode;
+function NewsSection({items, lang, header, today}: {
+  items: NewsItem[]; lang: Language; header: React.ReactNode; today: string;
 }) {
   const [selectedId, setSelectedId] = useState('');
   const panel = useRef<HTMLDivElement>(null);
@@ -86,15 +94,11 @@ function NewsSection({items, lang, header}: {
     const isoDate = newsDate(item);
     const date = isoDate ? new Date(isoDate + 'T00:00:00Z') : null;
     const validDate = date && !Number.isNaN(date.getTime()) ? date : null;
-    const shortDate = validDate ? isoDate?.slice(5, 7) + '/' + isoDate?.slice(0, 4) : null;
-    const fullDate = validDate && new Intl.DateTimeFormat(locales[lang], {
-      month: 'short', timeZone: 'UTC',
-    }).format(validDate).replace(/\.$/, '');
-
-    return {...item, isoDate, shortDate, fullDate: fullDate && `${isoDate?.slice(8, 10)}. ${fullDate}.${isoDate?.slice(0, 4)}`};
+    const shortDate = validDate ? displayDate(isoDate, lang) : null;
+    return {...item, isoDate, shortDate, fullDate: validDate ? displayDate(isoDate, lang) : null};
   }).sort((a, b) => (b.isoDate ?? '').localeCompare(a.isoDate ?? ''));
 
-  const item = news.find(item => item._id === selectedId) ?? news[0];
+  const item = news.find(item => item._id === selectedId) ?? news.find(item => !item.isoDate || item.isoDate <= today) ?? news[0];
 
   return (
     <section className="section news" id="news">
@@ -103,6 +107,7 @@ function NewsSection({items, lang, header}: {
         <div className="news-articles" ref={panel} aria-live="polite">
           {item && (
             <article className="news-article" id={`news-${item._id}`} key={item._id}>
+              {item.isoDate && item.isoDate > today && <p className="eyebrow">{tr(lang, 'ANNOUNCEMENT', 'ANKÜNDIGUNG', 'ANNONCE', 'ANUNCIO')}</p>}
               {item.shortDate && <time className="news-date" dateTime={item.isoDate}>{item.shortDate}</time>}
               <h3>{normalizeReleaseTitle(item.title)}</h3>
               {item.imageUrl && (
@@ -110,8 +115,8 @@ function NewsSection({items, lang, header}: {
                   width={item.imageWidth} height={item.imageHeight} loading="lazy"
                   style={item.imageClipPath ? {clipPath: item.imageClipPath} : undefined}/>
               )}
-              <NewsBody item={item} lang={lang}/>
-              <p><a className="textlink" href={languageHref(newsPath(item), lang)}>{tr(lang, 'Open article', 'Artikel öffnen', 'Ouvrir l’article', 'Abrir artículo')} →</a></p>
+              <NewsBody item={item} lang={lang} compact/>
+              <p><a className="textlink" href={languageHref(newsPath(item), lang)}>{tr(lang, 'Read more', 'Weiterlesen', 'Lire la suite', 'Leer más')} →</a></p>
             </article>
           )}
         </div>
@@ -132,6 +137,7 @@ function NewsSection({items, lang, header}: {
                 }
               }}>
               {entry.fullDate && <time className="news-date" dateTime={entry.isoDate}>{entry.fullDate}</time>}
+              {entry.isoDate && entry.isoDate > today && <small>{tr(lang, 'Announcement · ', 'Ankündigung · ', 'Annonce · ', 'Anuncio · ')}</small>}
               {normalizeReleaseTitle(entry.title)}
             </a>
           ))}
@@ -296,7 +302,7 @@ const wearPhotos = [
   }
 ];
 
-function Section({module, lang, index}: {module: Module; lang: Language; index: number}) {
+function Section({module, lang, index, today}: {module: Module; lang: Language; index: number; today: string}) {
   const type = module._type.replace('module_', '');
   const heading = module._type === 'module_releaseFeature' && module._key !== 'single'
     ? "LET'S GET PHYSICAL"
@@ -335,21 +341,21 @@ function Section({module, lang, index}: {module: Module; lang: Language; index: 
   );
 if (type === 'hero') {
   const titleLines = heading.match(/^(NO BOTTOM\s*[-–—])\s+(NO TOP)$/i);
-  return <section className="hero" id="top"><div className="hero-copy"><p className="eyebrow">01 SABOTAGE QCQC? <span className="red">/</span> 2026-2027</p><h1>{titleLines ? <>{titleLines[1]} <span className="hero-title-emphasis">{titleLines[2]}</span></> : heading}</h1><p className="hero-label">{intro}</p><a className="btn primary" href="#releases">{tr(lang,'EXPLORE RELEASE','RELEASE ENTDECKEN','DÉCOUVRIR LA SORTIE','DESCUBRIR EL LANZAMIENTO')}</a></div><div className="hero-art"><img src="/assets/sabotage-symbol.png" alt="SABOTAGE emblem"/></div></section>;
+  return <section className="hero" id="top"><div className="hero-copy"><p className="eyebrow">01 SABOTAGE QCQC? <span className="red">/</span> 2026-2027</p><h1>{titleLines ? <>{titleLines[1]} <span className="hero-title-emphasis">{titleLines[2]}</span></> : heading}</h1><p className="hero-label">{intro}</p><div className="actions"><a className="btn primary" href="#listen">{tr(lang,'LISTEN NOW','JETZT ANHÖREN','ÉCOUTER','ESCUCHAR AHORA')}</a><a className="btn ghost" href="#current-releases">{tr(lang,'EXPLORE RELEASE','RELEASE ENTDECKEN','DÉCOUVRIR LA SORTIE','DESCUBRIR EL LANZAMIENTO')}</a></div></div><div className="hero-art"><img src="/assets/sabotage-symbol.png" alt="SABOTAGE emblem"/></div></section>;
 }
-if(type==='releaseFeature'){const r=releases[0];const date=r&&releaseDate(r);return <section className="section releases" id={module._key==='single'?'the-flood':'releases'}>{header}{r?<div className="feature"><div><Art url={r.coverUrl} title={normalizeReleaseTitle(r.title)} lang={lang}/><div className="inline-links">{r.links?.map((l,i)=><External key={i} item={l} lang={lang}/>)}</div></div><div><p className="eyebrow red">{r.labelUrl?<a href={r.labelUrl} target="_blank" rel="noopener noreferrer">{r.label} ↗</a>:r.label}{date?` / ${date}`:''}</p><h3><a href={languageHref(releasePath(r), lang)}>{normalizeReleaseTitle(r.title)}</a></h3><div className="release-description">{(local(r.description,lang)|| (tr(lang,'Limited vinyl edition.','Limitierte Vinyl-Edition.','Édition vinyle limitée.','Edición limitada en vinilo.'))).split('\n\n').map((paragraph,i)=><p key={i}>{paragraph.split('\n').map((line,j)=><span key={j}>{j>0&&<br/>}{line}</span>)}</p>)}</div><ReleaseEditions release={r} lang={lang}/></div></div>:<p>{tr(lang,'Release details will follow.','Details zur Veröffentlichung folgen.','Les détails de la sortie suivront.','Los detalles del lanzamiento se anunciarán más adelante.')}</p>}</section>}
+if(type==='releaseFeature'){const r=releases[0];const date=r&&releaseDate(r);return <section className="section releases" id={module._key==='single'?'the-flood':'releases'}>{header}{r?<div className="feature"><div><Art url={r.coverUrl} title={normalizeReleaseTitle(r.title)} lang={lang}/><div className="inline-links">{r.links?.map((l,i)=><External key={i} item={l} lang={lang}/>)}</div></div><div><p className="eyebrow red">{r.labelUrl?<a href={r.labelUrl} target="_blank" rel="noopener noreferrer">{r.label} ↗</a>:r.label}{date?` / ${displayDate(date, lang)}`:''}</p><h3><a href={languageHref(releasePath(r), lang)}>{normalizeReleaseTitle(r.title)}</a></h3><div className="release-description">{(local(r.description,lang)|| (tr(lang,'Limited vinyl edition.','Limitierte Vinyl-Edition.','Édition vinyle limitée.','Edición limitada en vinilo.'))).split('\n\n').map((paragraph,i)=><p key={i}>{paragraph.split('\n').map((line,j)=><span key={j}>{j>0&&<br/>}{line}</span>)}</p>)}</div><ReleaseEditions release={r} lang={lang}/></div></div>:<p>{tr(lang,'Release details will follow.','Details zur Veröffentlichung folgen.','Les détails de la sortie suivront.','Los detalles del lanzamiento se anunciarán más adelante.')}</p>}</section>}
 if (module._key === 'forthcoming-releases') return (
   <section className="section catalogue" id="forthcoming-releases">
     {header}
     <div className="forthcoming-announcement">
       <div>
         <h3>SABOTAGE QCQC? – MORE TO COME!</h3>
-        <p><strong>2026 IS FAR FROM OVER!</strong></p>
+        <p><strong>THE NEXT CHAPTER.</strong></p>
         <p>{tr(lang,
-          'With their latest release “EN ORDRE”, SABOTAGE QCQC? continue their long-awaited comeback. Several more singles are scheduled before the end of the year, offering a taste of what’s to come in 2027.',
-          'Mit ihrer jüngsten Veröffentlichung „EN ORDRE“ setzen SABOTAGE QCQC? ihr lang erwartetes Comeback fort. Bis Jahresende sind weitere Singles geplant, die einen Vorgeschmack auf 2027 geben.',
-          'Avec leur dernière sortie « EN ORDRE », SABOTAGE QCQC? poursuivent leur retour tant attendu. Plusieurs singles sont prévus d’ici la fin de l’année et donnent un avant-goût de 2027.',
-          'Con su último lanzamiento, «EN ORDRE», SABOTAGE QCQC? continúan su esperado regreso. Hay varios sencillos previstos antes de que acabe el año, como anticipo de lo que llegará en 2027.'
+          'GONE, EN ORDRE and THE FLOOD mark the return of SABOTAGE QCQC?. Discover the current digital releases below.',
+          'GONE, EN ORDRE und THE FLOOD markieren die Rückkehr von SABOTAGE QCQC?. Die aktuellen digitalen Releases findest du unten.',
+          'GONE, EN ORDRE et THE FLOOD marquent le retour de SABOTAGE QCQC?. Retrouvez les sorties numériques actuelles ci-dessous.',
+          'GONE, EN ORDRE y THE FLOOD marcan el regreso de SABOTAGE QCQC?. Descubre los lanzamientos digitales actuales más abajo.'
         )}</p>
         <p>{tr(lang,
           'Blending uncompromising EBM, driving industrial beats, electro clash and electronic experimentation, the band continues to push its distinctive sound forward without losing sight of its roots.',
@@ -378,12 +384,12 @@ if(type==='releaseGrid'){
   const isCurrent = module._key === 'current-releases' || module.releaseCategory === 'current';
   return <section className="section catalogue" id={isCurrent ? 'current-releases' : 'catalogue'}>
     {header}
-    <div className="release-grid">{releases.map(r=><ReleaseCard key={r._id} release={r} lang={lang}/>)}</div>
+    <div className="release-grid">{releases.map(r=><ReleaseCard key={r._id} release={r} lang={lang} today={today}/>)}</div>
     {!isCurrent && <p className="archive-entry"><a className="btn primary" href={languageHref('/archive/history', lang)}>HISTORY ↗</a></p>}
   </section>;
 }
 if(type==='archiveGrid')return <section className="section archive" id="archive">{header}<p className="archive-entry"><a className="btn primary" href={languageHref('/archive/history', lang)}>HISTORY ↗</a></p><div className="archive-title-list"><h3>RELEASES</h3><ul><li>ANNORLUNDA <span>1994</span></li><li>LES ENFANTS SAUVAGES <span>1995</span></li><li>TUMULTE <span>1993</span></li><li>DEUTSCHER HERBST ’77 <span>1996</span></li><li>NO BOTTOM - NO TOP <span>2027 · VINYL EP</span></li><li>THE FLOOD <span>2026 · DIGITAL SINGLE</span></li><li>LIBERTINAGE</li><li>SEXPLOITATION CINEMA</li><li>SCHLAGER</li><li>GODDESS</li><li>ACOUSTIC COSTUMES</li><li>CONCRETE</li></ul></div><div className="archive-tracklists"><h3>TRACK & COMPILATION ARCHIVE</h3><p className="archive-note">{tr(lang,'Track positions from the complete archive. Tracks on different releases are listed separately.','Trackpositionen aus dem Gesamtarchiv. Gleiche Titel auf verschiedenen Veröffentlichungen bleiben separat aufgeführt.','Positions des titres dans les archives. Les titres parus sur différentes sorties sont indiqués séparément.','Posiciones de los temas en el archivo. Los temas que aparecen en distintos lanzamientos se enumeran por separado.')}</p>{Object.entries(archiveData.tracks.reduce<Record<string, typeof archiveData.tracks>>((groups,track)=>{(groups[track.release||tr(lang,'More tracks','Weitere Titel','Autres titres','Más temas')]??=[]).push(track);return groups},{})).map(([release,tracks])=><details key={release}><summary>{release}<span>{tracks.length} {tr(lang,'tracks','Titel','titres','temas')}</span></summary><ol>{tracks.map((track,i)=><li key={`${release}-${i}`}><span>{track.title}{track.version?` — ${track.version}`:''}</span><small>{track.year}{track.position?` · Track ${track.position}`:''}</small></li>)}</ol></details>)}<details><summary>Samplers & Compilations<span>{archiveData.compilations.length} {tr(lang,'documented entries','dokumentierte Einträge','entrées documentées','entradas documentadas')}</span></summary><ol>{archiveData.compilations.map((item,i)=><li key={`comp-${i}`}><span>{item.title}{item.version?` — ${item.version}`:''}</span><small>{item.compilation}{item.year?` · ${item.year}`:''}</small></li>)}</ol></details></div><div className="archive-items">{module.archiveRefs?.map(a=><article key={a._id}><Art url={a.imageUrl} title={normalizeReleaseTitle(a.title)} lang={lang}/><h3>{normalizeReleaseTitle(a.title)}</h3></article>)}</div><div className="archive-discogs"><a href="https://www.discogs.com/artist/69880-Sabotage-QCQC?superFilter=Appearances&subFilter=Compilations" target="_blank" rel="noopener noreferrer">DISCOGS ↗</a></div><RandomGallery items={module.randomRefs} lang={lang}/></section>;
-if (type === 'newsGrid') return <NewsSection items={module.newsRefs ?? emptyNews} lang={lang} header={header}/>;
+if (type === 'newsGrid') return <NewsSection items={module.newsRefs ?? emptyNews} lang={lang} header={header} today={today}/>;
 if(type==='mediaGrid')return <section className="section" id="media">{header}<div className="linkgrid">{module.mediaRefs?.filter(m=>m.url).map(m=><a key={m._id} href={m.url} target="_blank" rel="noopener noreferrer">{normalizeReleaseTitle(m.title)} ↗</a>)}</div></section>;
 if (type === 'statement') return (
   <section className="section about" id="about">
@@ -431,4 +437,4 @@ function ContactSection({lang}: {lang: Language}) {
   );
 }
 
-export default function Site({page,contactEmail,lang}:{page:Page;contactEmail:string;lang:Language}){const modules=page.modules.filter(m=>m.enabled!==false).sort((a,b)=>sectionPosition(a)-sectionPosition(b));return <div lang={lang} className="site-language"><SiteHeader lang={lang} path="/"/><main className="site-content">{modules.map((m,i)=><Section key={m._key||i} module={m} index={i+1} lang={lang}/>)}<ContactSection lang={lang}/></main><footer><span>© {new Date().getFullYear()} SABOTAGE QCQC?</span><span>QU'EST-CE QUE C'EST?</span><a href={'mailto:'+contactEmail}>{contactEmail}</a><a href={languageHref("/impressum", lang)}>{tr(lang,'LEGAL NOTICE','IMPRESSUM','MENTIONS LÉGALES','AVISO LEGAL')}</a><a href={languageHref("/impressum#disclaimer", lang)}>{tr(lang,'DISCLAIMER','DISCLAIMER','RESPONSABILITÉ','RESPONSABILIDAD')}</a></footer></div>}
+export default function Site({page,contactEmail,lang,today,newsletterEnabled}:{page:Page;contactEmail:string;lang:Language;today:string;newsletterEnabled:boolean}){const modules=page.modules.filter(m=>m.enabled!==false).sort((a,b)=>sectionPosition(a)-sectionPosition(b));return <div lang={lang} className="site-language"><SiteHeader lang={lang} path="/"/><main className="site-content">{modules.map((m,i)=><div className="site-module" key={m._key||i}><Section module={m} index={i+1} lang={lang} today={today}/>{m._type === 'module_hero' && <ListeningRoom lang={lang}/>}</div>)}<Newsletter lang={lang} enabled={newsletterEnabled}/><ContactSection lang={lang}/></main><footer><span>© {new Date().getFullYear()} SABOTAGE QCQC?</span><span>QU'EST-CE QUE C'EST?</span><a href={'mailto:'+contactEmail}>{contactEmail}</a><a href={languageHref("/impressum", lang)}>{tr(lang,'LEGAL NOTICE','IMPRESSUM','MENTIONS LÉGALES','AVISO LEGAL')}</a><a href={languageHref("/impressum#disclaimer", lang)}>{tr(lang,'DISCLAIMER','DISCLAIMER','RESPONSABILITÉ','RESPONSABILIDAD')}</a></footer></div>}

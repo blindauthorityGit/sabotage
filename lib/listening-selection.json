@@ -1,0 +1,23 @@
+[
+  {
+    "slug": "the-flood",
+    "title": "THE FLOOD (without bottom no top)",
+    "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b1/6a/89/b16a89d3-522e-596a-cb4e-9a6bf0af0781/mzaf_7618385076716390030.plus.aac.p.m4a",
+    "listenUrl": "https://music.apple.com/de/album/the-flood-without-bottom-no-top/6817367441?i=6817367442&uo=4",
+    "coverUrl": "/assets/the-flood.png"
+  },
+  {
+    "slug": "gone",
+    "title": "GONE (HOLD TIGHT MIX)",
+    "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d1/9f/c1/d19fc150-fbf9-e79e-898d-6d05b9019ff6/mzaf_1887305799669023145.plus.aac.p.m4a",
+    "listenUrl": "https://music.apple.com/de/album/gone-hold-tight-mix/6837699200?i=6837699201&uo=4",
+    "coverUrl": "/assets/gone-news.webp"
+  },
+  {
+    "slug": "goddess",
+    "title": "Goddess (Single Version)",
+    "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2b/54/6c/2b546ca5-ee8c-358f-4ddc-b4f693026eae/mzaf_15462931842559678146.plus.aac.p.m4a",
+    "listenUrl": "https://music.apple.com/de/album/goddess-single-version/6835804170?i=6835804171&uo=4",
+    "coverUrl": "/assets/goddess.webp"
+  }
+]

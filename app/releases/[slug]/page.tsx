@@ -1,3 +1,5 @@
+import ListeningRoom from '../../../components/ListeningRoom';
+import {displayDate} from '../../../lib/release-display';
 import SiteHeader from '../../../components/SiteHeader';
 import {notFound} from 'next/navigation';
 import DetailHeader from '../../../components/DetailHeader';
@@ -81,13 +83,14 @@ export default async function ReleasePage({params, searchParams}: Props) {
     <div className="manifesto-prose release-detail">
       {release.coverUrl && <img className="release-detail-cover" src={release.coverUrl} alt={title}/>}
       <dl className="release-metadata">
-        <dt>{tr(lang, 'Original release', 'Erstveröffentlichung', 'Sortie originale', 'Lanzamiento original')}</dt><dd>{release.originalReleaseDate || tr(lang, 'Not yet confirmed', 'Noch nicht bestätigt', 'Non confirmé', 'Sin confirmar')}</dd>
-        <dt>{tr(lang, 'Digital release', 'Digitale Veröffentlichung', 'Sortie numérique', 'Lanzamiento digital')}</dt><dd>{release.digitalReReleaseDate || tr(lang, 'Not yet confirmed', 'Noch nicht bestätigt', 'Non confirmé', 'Sin confirmar')}</dd>
+        <dt>{tr(lang, 'Original release', 'Erstveröffentlichung', 'Sortie originale', 'Lanzamiento original')}</dt><dd>{displayDate(release.originalReleaseDate, lang) || tr(lang, 'Not yet confirmed', 'Noch nicht bestätigt', 'Non confirmé', 'Sin confirmar')}</dd>
+        <dt>{tr(lang, 'Digital release', 'Digitale Veröffentlichung', 'Sortie numérique', 'Lanzamiento digital')}</dt><dd>{displayDate(release.digitalReReleaseDate, lang) || tr(lang, 'Not yet confirmed', 'Noch nicht bestätigt', 'Non confirmé', 'Sin confirmar')}</dd>
         <dt>{tr(lang, 'Original label', 'Original-Label', 'Label original', 'Sello original')}</dt><dd>{release.originalLabel || tr(lang, 'Not yet confirmed', 'Noch nicht bestätigt', 'Non confirmé', 'Sin confirmar')}</dd>
         <dt>{tr(lang, 'Digital label', 'Digitales Label', 'Label numérique', 'Sello digital')}</dt><dd>{release.label || tr(lang, 'Not yet confirmed', 'Noch nicht bestätigt', 'Non confirmé', 'Sin confirmar')}</dd>
       </dl>
       {release.metadataNote?.[lang] && <p>{release.metadataNote[lang]}</p>}
       {description && <div className="release-description">{description.split('\n\n').map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>}
+      <ListeningRoom lang={lang} release={slug}/>
       {(['stream', 'download', 'other'] as const).map(kind => {
         const links = release.links?.filter(link => link.enabled !== false && link.url &&
           (kind === 'download' ? link.kind === 'download' || /bandcamp/i.test(link.url)

@@ -22,6 +22,7 @@ export const releasePath = (release: Release) => '/releases/' + releaseSlug(rele
 
 export const relatedReleases: Record<string, readonly string[]> = {
   'sexploitation-cinema': ['sexploitation-cinema', 'sexploitation-cinema-limited-edition'],
+  gone: ['gone'],
   goddess: ['goddess'],
   schlager: ['schlager'],
   'acoustic-costumes': ['acoustic-costumes'],

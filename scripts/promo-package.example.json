@@ -1,0 +1,12 @@
+{
+  "id": "the-flood",
+  "title": "THE FLOOD",
+  "releaseDate": "2026-10-29",
+  "credits": "Replace with the approved writing, production, mastering and artwork credits.",
+  "description": {"de": "Freigegebenes Promo-Paket für Presse, Radio und DJs.", "en": "Approved promo package for press, radio and DJs."},
+  "files": [
+    {"id": "the-flood-master", "label": "THE FLOOD · WAV", "localPath": "/absolute/path/to/approved-master.wav"},
+    {"id": "the-flood-press-sheet", "label": "Release sheet · PDF", "localPath": "/absolute/path/to/release-sheet.pdf"},
+    {"id": "the-flood-artwork", "label": "Artwork", "localPath": "/absolute/path/to/artwork.jpg"}
+  ]
+}

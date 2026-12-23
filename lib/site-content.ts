@@ -93,11 +93,19 @@ function connectReleases(page: Page, releases: Awaited<ReturnType<typeof getRele
         }
         const isCurrentGrid = module._key === 'current-releases' || module.releaseCategory === 'current';
         const current = isCurrentGrid ? [
+          {_id: 'local-gone', slug: 'gone', title: 'GONE', artist: 'SABOTAGE QCQC?', category: 'current',
+            releaseStatus: 'available', coverUrl: goneNews.imageUrl, originalReleaseDate: '2026-12-20',
+            digitalReReleaseDate: '2026-12-20', description: {
+              en: 'Three mixes of GONE, plus THE FLOOD (TUMULTE MIX). Four tracks. One unmistakable identity.',
+              de: 'Drei Mixe von GONE und THE FLOOD (TUMULTE MIX). Vier Tracks. Eine unverwechselbare Identität.',
+              fr: 'Trois mixes de GONE et THE FLOOD (TUMULTE MIX). Quatre titres. Une identité unique.',
+              es: 'Tres mezclas de GONE y THE FLOOD (TUMULTE MIX). Cuatro temas. Una identidad inconfundible.',
+            }},
           enOrdreRelease, flood,
-          ...filtered.filter(release => !isFlood(release) && release.slug !== 'en-ordre-rework-ep' &&
+          ...filtered.filter(release => !isFlood(release) && release.slug !== 'gone' && release.title.trim().toUpperCase() !== 'GONE' && release.slug !== 'en-ordre-rework-ep' &&
             release.slug !== enOrdreRelease.slug && release.title.trim().toUpperCase() !== enOrdreRelease.title),
         ] : filtered;
-        return {...module, releaseRefs: current.slice(0, isCurrentGrid && module.releaseLimit ? Math.max(2, module.releaseLimit) : module.releaseLimit || undefined).map(withCoverFallback)};
+        return {...module, releaseRefs: current.slice(0, isCurrentGrid && module.releaseLimit ? Math.max(3, module.releaseLimit) : module.releaseLimit || undefined).map(withCoverFallback)};
       }
 
       return module;

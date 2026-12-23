@@ -66,9 +66,10 @@ export default function SiteMotion() {
         const heading = entry.target.matches('h1, h2');
         const rect = entry.target.getBoundingClientRect();
         const stagger = heading ? 0 : Math.min(120, Math.max(0, rect.left / innerWidth * 120));
+        // Keep text and artwork at full opacity so their colors never fade from the background.
         const animation = entry.target.animate([
-          {opacity: 0, transform: heading ? 'translate(-15px, 30px)' : 'translateY(37.5px)'},
-          {opacity: 1, transform: 'translate(0, 0)'},
+          {transform: heading ? 'translate(-15px, 30px)' : 'translateY(37.5px)'},
+          {transform: 'translate(0, 0)'},
         ], {duration: heading ? 900 : 760, delay: stagger, fill: 'backwards', easing: 'cubic-bezier(.2, .7, .2, 1)'});
         running.add(animation);
         animation.finished.then(() => running.delete(animation), () => running.delete(animation));

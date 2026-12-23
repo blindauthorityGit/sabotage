@@ -1,6 +1,7 @@
 import {readLanguage} from '../lib/language';
 import {getSiteContent} from '../lib/site-content';
 import {absoluteUrl, bandName, siteMetadata, type SearchProps} from '../lib/seo';
+import {newsletterConfigured} from '../lib/newsletter';
 import Site from '../components/Site';
 import StructuredData from '../components/StructuredData';
 
@@ -12,6 +13,7 @@ export async function generateMetadata({searchParams}: SearchProps) {
 
 export default async function Home({searchParams}: SearchProps) {
   const [{page, settings}, {lang}] = await Promise.all([getSiteContent(), searchParams]);
+  const today = new Intl.DateTimeFormat('sv-SE', {timeZone: 'Europe/Berlin'}).format(new Date());
   return <>
     <StructuredData data={{
       '@type': 'MusicGroup', '@id': absoluteUrl('/#band'), name: bandName, url: absoluteUrl('/'),
@@ -27,6 +29,6 @@ export default async function Home({searchParams}: SearchProps) {
         'https://www.discogs.com/artist/69880-Sabotage-QCQC',
       ],
     }}/>
-    <Site lang={readLanguage(lang)} page={page} contactEmail={settings?.contactEmail || 'contact@sabocon.com'}/>
+    <Site today={today} newsletterEnabled={newsletterConfigured()} lang={readLanguage(lang)} page={page} contactEmail={settings?.contactEmail || 'contact@sabocon.com'}/>
   </>;
 }

@@ -587,5 +587,37 @@
       "fr": "L’annonce indique le 29 octobre 2026 ; Apple Music indique le 29 septembre 2026. Date à confirmer.",
       "es": "El anuncio indica el 29 de octubre de 2026; Apple Music, el 29 de septiembre de 2026. Fecha pendiente de confirmar."
     }
+  },
+  "gone": {
+    "originalReleaseDate": "2026-12-20",
+    "digitalReReleaseDate": "2026-12-20",
+    "tracklist": [
+      {
+        "number": 1,
+        "title": "GONE (HOLD TIGHT MIX)",
+        "duration": "7:24"
+      },
+      {
+        "number": 2,
+        "title": "GONE (HOLD ON MIX)",
+        "duration": "7:40"
+      },
+      {
+        "number": 3,
+        "title": "GONE (BESIDE ME MIX)",
+        "duration": "7:47"
+      },
+      {
+        "number": 4,
+        "title": "THE FLOOD (TUMULTE MIX)",
+        "duration": "4:16"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Apple Music · GONE",
+        "url": "https://music.apple.com/de/album/gone-ep/6837699200"
+      }
+    ]
   }
 }
