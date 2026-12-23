@@ -6,6 +6,7 @@ const menu = [
   ['BACK CATALOGUE', '/#catalogue'],
   ['ARCHIVE', '/#archive'],
   ['HISTORY', '/archive/history'],
+  ['KOSMOS', '/kosmos'],
   ['NEWS', '/#news'],
   ['PROMO', '/promo'],
   ['ABOUT', '/#about'],

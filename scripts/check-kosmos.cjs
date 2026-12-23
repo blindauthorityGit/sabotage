@@ -1,0 +1,93 @@
+// Component interaction tests in an isolated DOM, without a browser or external requests.
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const assert = require('node:assert/strict');
+const {createRequire} = require('node:module');
+const project = process.cwd();
+const requireProject = createRequire(path.join(project, 'package.json'));
+const ts = requireProject('typescript');
+const cache = new Map();
+function load(relative) {
+  const filename = path.resolve(project, relative);
+  if (cache.has(filename)) return cache.get(filename);
+  const exports = {}; cache.set(filename, exports);
+  vm.runInThisContext('(function(exports, require){' + ts.transpileModule(fs.readFileSync(filename, 'utf8'), {
+    compilerOptions: {module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2022},
+  }).outputText + '\n})', {filename})(exports, name => name.startsWith('.') ? load(path.relative(project, path.resolve(path.dirname(filename), name + (path.extname(name) ? '' : '.ts')))) : requireProject(name));
+  return exports;
+}
+const {kosmosNodes, kosmosEdges} = load('lib/kosmos.ts');
+const ids = new Set(kosmosNodes.map(n => n.id));
+assert.equal(ids.size, kosmosNodes.length);
+const edges = new Set();
+for (const node of kosmosNodes) for (const lang of ['en','de','fr','es']) assert(node.copy[lang]);
+for (const edge of kosmosEdges) {
+  assert(ids.has(edge.from) && ids.has(edge.to));
+  assert(!edges.has([edge.from, edge.to].sort().join(':'))); edges.add([edge.from,edge.to].sort().join(':'));
+  assert(edge.source.startsWith('/'));
+  for (const lang of ['en','de','fr','es']) assert(edge.copy[lang]);
+}
+const {JSDOM} = requireProject('jsdom');
+const dom = new JSDOM('<div id="root"></div>', {url: 'http://localhost:3000/kosmos?lang=de'});
+global.window = dom.window; global.document = dom.window.document;
+global.HTMLElement = dom.window.HTMLElement; global.IS_REACT_ACT_ENVIRONMENT = true;
+Object.defineProperty(global, 'navigator', {value: dom.window.navigator, configurable: true});
+window.matchMedia = query => ({matches: false, addEventListener(){}, removeEventListener(){}});
+global.ResizeObserver = class { constructor(cb){this.cb=cb;} observe(){this.cb();} disconnect(){} };
+window.HTMLElement.prototype.scrollIntoView = function() {};
+const React = requireProject('react');
+const {act} = React;
+const {createRoot} = requireProject('react-dom/client');
+const KosmosMap = load('components/KosmosMap.tsx').default;
+const root = createRoot(document.getElementById('root'));
+const click = async el => {assert(el); await act(async()=>el.dispatchEvent(new window.MouseEvent('click',{bubbles:true})));};
+const button = text => [...document.querySelectorAll('button')].find(el => el.textContent.trim()===text || el.getAttribute('aria-label')===text);
+(async()=> {
+  await act(async()=>root.render(React.createElement(KosmosMap,{lang:'de'})));
+  assert.equal(document.querySelectorAll('.kosmos-node').length,kosmosNodes.length);
+  await click(document.querySelector('[data-kosmos-node="pankow"]'));
+  assert.equal(document.querySelector('#kosmos-selected-title').textContent,'PANKOW');
+  assert.equal(document.querySelectorAll('line.is-active').length,5);
+  assert(document.querySelector('.kosmos-detail').textContent.includes('TUMULTE'));
+  assert.equal(window.location.hash,'#pankow');
+  await click(button('Künstler'));
+  assert.equal(document.querySelectorAll('.kosmos-node').length,1+kosmosNodes.filter(n=>n.kind==='artist').length);
+  assert.equal(document.querySelector('#kosmos-selected-title').textContent,'SABOTAGE QCQC?');
+  const input = document.querySelector('#kosmos-search');
+  await act(async()=>{Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype,'value').set.call(input,'PANKOW');input.dispatchEvent(new window.Event('input',{bubbles:true}));});
+  assert.equal(document.querySelectorAll('.kosmos-node').length,2);
+  await act(async()=>{Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype,'value').set.call(input,'zzzz-no-match');input.dispatchEvent(new window.Event('input',{bubbles:true}));});
+  assert.equal(document.querySelectorAll('.kosmos-node').length,1);
+  assert(document.body.textContent.includes('Keine passenden Einträge'));
+  await click(button('Zurücksetzen'));
+  assert.equal(input.value,'');
+  await click(button('Liste'));
+  assert.equal(document.querySelectorAll('.kosmos-list button').length,kosmosNodes.length);
+  await click(document.querySelector('[data-kosmos-node="schlingensief"]'));
+  assert.equal(document.querySelectorAll('.kosmos-detail li').length,1);
+  await click(button('OPERA VILLAGE AFRICA →'));
+  assert.equal(document.querySelector('#kosmos-selected-title').textContent,'OPERA VILLAGE AFRICA');
+  assert(document.querySelector('.kosmos-detail').textContent.includes('Spende des Band-Tonstudios'));
+  assert.equal(document.querySelector('.kosmos-source').getAttribute('href'),'/news/opera-village-africa?lang=de');
+  dom.reconfigure({url:'http://localhost:3000/kosmos?lang=de#front-242'});
+  await act(async()=>window.dispatchEvent(new window.HashChangeEvent('hashchange')));
+  assert.equal(document.querySelector('#kosmos-selected-title').textContent,'FRONT 242');
+  await act(async()=>root.unmount());
+  window.matchMedia = query => ({matches: query.includes('max-width'), addEventListener(){}, removeEventListener(){}});
+  Object.defineProperty(window, 'innerWidth', {value:390, configurable:true});
+  const mobile = createRoot(document.getElementById('root'));
+  await act(async()=>mobile.render(React.createElement(KosmosMap,{lang:'de'})));
+  assert(document.querySelector('.kosmos-list'));
+  assert(document.querySelector('.kosmos-list .kosmos-detail'));
+  const selectedMobile = document.querySelector('.kosmos-list > li.is-open > button');
+  assert.equal(selectedMobile.getAttribute('aria-expanded'), 'true');
+  await click(selectedMobile);
+  assert.equal(document.querySelector('.kosmos-detail'), null);
+  await click(document.querySelector('[data-kosmos-node="pankow"]'));
+  assert(document.querySelector('.kosmos-list > li.is-open .kosmos-detail'));
+  assert.equal(document.querySelector('#kosmos-selected-title').textContent, 'PANKOW');
+  assert.equal(document.querySelector('.kosmos-plane'),null);
+  await act(async()=>mobile.unmount()); dom.window.close();
+  console.log(`KOSMOS: ${kosmosNodes.length} valid nodes, ${kosmosEdges.length} documented connections; selection, highlighting, filters, search, reset, list, related navigation, localized sources and deep links passed.`);
+})().catch(error=>{console.error(error);process.exitCode=1;});

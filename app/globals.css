@@ -1145,3 +1145,120 @@ body > footer a {
 :where(button, input, a):focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
 @media (max-width: 1100px) { .listening-tracks { grid-template-columns: 1fr; } }
 @media (max-width: 760px) { .news-index { max-height: 230px; } .listening-track { padding: 12px; gap: 10px; } }
+
+/* KOSMOS: a curated, keyboard-accessible connection map. */
+.kosmos-page { padding: clamp(32px, 5vw, 80px) clamp(20px, 4vw, 70px) 90px; }
+.kosmos-header { max-width: 1000px; margin-bottom: 36px; }
+.kosmos-header h1 { font-size: clamp(80px, 12vw, 170px); white-space: normal; }
+.kosmos-header > p:last-child { font-size: clamp(17px, 2vw, 23px); line-height: 1.6; max-width: 65ch; }
+.kosmos-toolbar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 20px; }
+.kosmos-filters { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.kosmos-filters legend, .kosmos-search label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 10px; }
+.kosmos-toolbar button, .kosmos-zoom button { border: 1px solid #919591; background: transparent; color: inherit; padding: 11px 14px; min-height: 44px; }
+.kosmos-toolbar button[aria-pressed=true] { background: var(--red); border-color: var(--red); color: #fff; }
+.kosmos-view { display: flex; gap: 8px; flex-wrap: wrap; }
+.kosmos-search input { font: inherit; color: inherit; background: #222523; border: 1px solid #919591; padding: 11px 14px; width: min(100%, 300px); min-height: 44px; }
+.kosmos-count, .kosmos-hint { font-size: 13px; line-height: 1.6; color: #c6c9c6; }
+.kosmos-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(270px, 330px); gap: 24px; align-items: start; }
+.kosmos-main { min-width: 0; }
+.kosmos-zoom { display: flex; align-items: center; gap: 16px; margin-bottom: 10px; }
+.kosmos-zoom button { min-width: 44px; font-size: 22px; }
+.kosmos-zoom button:disabled { opacity: .4; }
+.kosmos-canvas { overflow: auto; max-height: 72vh; border: 1px solid #717571; background: radial-gradient(circle, #6b706b55 1px, transparent 1px) 0 0 / 24px 24px, #202320; overscroll-behavior: contain; }
+.kosmos-plane { width: 1200px; height: 720px; position: relative; transform-origin: top left; }
+.kosmos-plane svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.kosmos-plane line { stroke: #8a918a; stroke-width: 1; opacity: .22; }
+.kosmos-plane line.is-active { stroke: var(--red); stroke-width: 2; opacity: .85; }
+.kosmos-node { position: absolute; transform: translate(-50%, -50%); width: 184px; min-height: 64px; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px; border: 1px solid #7e867e; background: #2e3130; color: #fff; font-size: 15px; font-weight: 800; line-height: 1.2; text-align: left; }
+.kosmos-node img { flex-shrink: 0; width: 42px; height: 42px; object-fit: cover; }
+.kosmos-node-band { width: 220px; min-height: 86px; }
+.kosmos-node-place { border-style: dashed; }
+.kosmos-node-idea { border-radius: 30px; text-align: center; }
+.kosmos-node.is-connected { border-color: #e02040; }
+.kosmos-node.is-selected { background: #f7f7f5; color: var(--coal); outline: 3px solid var(--red); outline-offset: 3px; z-index: 1; }
+.kosmos-node:hover, .kosmos-node:focus-visible { border-color: #fff; box-shadow: 0 0 0 2px var(--red); z-index: 2; }
+.kosmos-detail { background: #f7f7f5; color: var(--coal); padding: clamp(20px, 2.5vw, 30px); }
+.kosmos-detail h2 { font-size: clamp(30px, 3vw, 46px); line-height: 1; overflow-wrap: anywhere; }
+.kosmos-detail > p, .kosmos-detail li p { line-height: 1.6; }
+.kosmos-detail-image { width: 100px; height: 100px; object-fit: contain; margin-bottom: 18px; }
+.kosmos-detail h3 { font-size: 24px; margin-top: 36px; }
+.kosmos-detail ul { list-style: none; margin: 16px 0 0; padding: 0; }
+.kosmos-detail li { border-top: 1px solid #b6bbb6; padding: 16px 0; }
+.kosmos-detail li p { font-size: 14px; margin: 10px 0; }
+.kosmos-related { border: 0; padding: 0; background: none; color: inherit; font: inherit; font-size: 15px; font-weight: 800; text-align: left; text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 4px; min-height: 32px; }
+.kosmos-source { font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
+.kosmos-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+.kosmos-list > li > button { width: 100%; height: 100%; text-align: left; padding: 18px; min-height: 76px; color: inherit; background: #252825; border: 1px solid #747a74; }
+.kosmos-list > li > button[aria-pressed=true] { border-color: var(--red); background: var(--red); color: #fff; }
+.kosmos-list span { display: block; font-weight: 800; }
+.kosmos-list small { display: block; margin-top: 8px; }
+.kosmos-teaser { padding: 32px; border: 1px solid currentColor; margin: 36px 0; max-width: 900px; }
+.kosmos-teaser h3 { font-size: clamp(32px, 4vw, 56px); }
+.kosmos-teaser p { line-height: 1.6; max-width: 60ch; }
+@media (max-width: 1400px) { .kosmos-layout { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .kosmos-list { grid-template-columns: 1fr; } .kosmos-teaser { padding: 20px; } .kosmos-search { width: 100%; } .kosmos-search input { width: 100%; } }
+
+.kosmos-detail { scroll-margin-top: 175px; }
+.kosmos-back { display: none; background: none; color: inherit; border: 0; padding: 8px 0; font: inherit; font-size: 13px; text-decoration: underline; }
+@media (max-width: 1400px) { .kosmos-back { display: block; } }
+
+/* Compact explorer: inline details keep the selected entry in context. */
+.kosmos-page { padding-top: clamp(24px, 3vw, 42px); padding-bottom: 48px; }
+.kosmos-header { margin-bottom: 20px; }
+.kosmos-header h1 { font-size: clamp(64px, 8vw, 112px); }
+.kosmos-header > p:last-child { font-size: clamp(15px, 1.5vw, 19px); line-height: 1.5; margin-bottom: 0; }
+.kosmos-toolbar { gap: 12px; }
+.kosmos-count { margin: 12px 0; }
+.kosmos-plane { height: 560px; }
+.kosmos-node { min-height: 56px; padding: 8px; gap: 8px; font-size: 14px; }
+.kosmos-node img { width: 36px; height: 36px; }
+.kosmos-node-band { min-height: 70px; }
+.kosmos-list { gap: 8px; }
+.kosmos-list > li { min-width: 0; }
+.kosmos-list > li.is-open { grid-column: 1 / -1; }
+.kosmos-list > li > button { position: relative; min-height: 58px; padding: 12px 36px 12px 14px; }
+.kosmos-list > li > button span:first-child { font-size: 14px; line-height: 1.25; }
+.kosmos-list small { font-size: 11px; margin-top: 5px; }
+.kosmos-list-toggle { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); }
+.kosmos-list .kosmos-detail { margin-top: 0; border-top: 0; }
+.kosmos-detail { padding: 20px; }
+.kosmos-detail h2 { font-size: clamp(28px, 2.5vw, 38px); }
+.kosmos-detail h3 { font-size: 21px; margin-top: 24px; }
+.kosmos-detail li { padding: 12px 0; }
+.kosmos-detail li p { margin: 6px 0; }
+.kosmos-detail-image { width: 64px; height: 64px; margin-bottom: 12px; }
+.kosmos-reset-icon { display: none; }
+@media (max-width: 760px) {
+  .kosmos-page { padding: 20px 16px 36px; }
+  .kosmos-header { margin-bottom: 18px; }
+  .kosmos-header .eyebrow { font-size: 10px; margin: 0 0 10px; }
+  .kosmos-header h1 { font-size: 64px; }
+  .kosmos-header > p:last-child { font-size: 14px; line-height: 1.45; margin-top: 12px; }
+  .kosmos-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 8px; }
+  .kosmos-filters { grid-column: 1 / -1; flex-wrap: nowrap; overflow-x: auto; max-width: 100%; padding: 3px 0 5px; gap: 6px; }
+  .kosmos-filters button { flex-shrink: 0; white-space: nowrap; }
+  .kosmos-filters legend, .kosmos-search label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .kosmos-toolbar button { font-size: 12px; padding: 10px; }
+  .kosmos-search { width: auto; min-width: 0; }
+  .kosmos-search input { width: 100%; min-width: 0; padding: 10px; font-size: 16px; }
+  .kosmos-view { gap: 4px; flex-wrap: nowrap; }
+  .kosmos-reset-text, .kosmos-count-tip { display: none; }
+  .kosmos-reset-icon { display: inline; font-size: 20px; }
+  .kosmos-count { margin: 8px 0 12px; font-size: 12px; }
+  .kosmos-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .kosmos-list > li > button { min-height: 62px; padding: 10px 25px 10px 10px; }
+  .kosmos-list > li > button span:first-child { font-size: 12px; overflow-wrap: anywhere; }
+  .kosmos-list-toggle { right: 9px; }
+  .kosmos-list small { font-size: 10px; margin-top: 4px; }
+  .kosmos-detail { padding: 16px; }
+  .kosmos-detail .eyebrow { font-size: 10px; margin-top: 12px; }
+  .kosmos-detail h2 { font-size: 30px; }
+  .kosmos-detail > p { font-size: 14px; line-height: 1.5; }
+  .kosmos-detail-image { float: right; width: 52px; height: 52px; margin: 0 0 10px 12px; }
+  .kosmos-detail li { padding: 8px 0; }
+  .kosmos-related { min-height: 44px; font-size: 14px; }
+  .kosmos-canvas { max-height: 52vh; }
+  .kosmos-hint { font-size: 11px; }
+}
+
+.kosmos-list > li.is-open > button { height: auto; }
