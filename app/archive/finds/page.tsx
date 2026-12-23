@@ -20,7 +20,7 @@ export default async function ArchiveFinds({searchParams}: SearchProps) {
       'Objetos que cuentan historias. Una camiseta de gira, una ficha, una foto: descubre hallazgos del archivo de la banda, sus detalles y su contexto.')}</p></header>
     <div className="finds-grid">{archiveFinds.map(item => <article className="find-card" key={item.id}>
       <a className="find-card-image" href={languageHref(archiveFindPath(item), lang)} aria-label={item.title}><img src={item.thumbnail ?? item.image} alt={item.alt[lang]} width={item.width} height={item.height} loading="lazy"/></a>
-      <div className="find-card-copy"><p className="eyebrow">{item.number} · {item.kind[lang]}</p><h2><a href={languageHref(archiveFindPath(item), lang)}>{item.title}</a></h2><p className="find-date">{item.date[lang]}</p><p>{item.intro[lang]}</p><a className="textlink" href={languageHref(archiveFindPath(item), lang)}>{tr(lang, 'Explore the find', 'Fundstück entdecken', 'Découvrir l’objet', 'Explorar el hallazgo')} →</a></div>
+      <div className="find-card-copy">{item.caption && <p className="find-caption">{item.caption}</p>}<p className="eyebrow">{item.number} · {item.kind[lang]}</p><h2><a href={languageHref(archiveFindPath(item), lang)}>{item.title}</a></h2><p className="find-date">{item.date[lang]}</p><p>{item.intro[lang]}</p><a className="textlink" href={languageHref(archiveFindPath(item), lang)}>{tr(lang, 'Explore the find', 'Fundstück entdecken', 'Découvrir l’objet', 'Explorar el hallazgo')} →</a></div>
     </article>)}</div>
   </main></>;
 }

@@ -70,6 +70,11 @@ const button = text => [...document.querySelectorAll('button')].find(el => el.te
   assert.equal(document.querySelector('#kosmos-selected-title').textContent,'OPERA VILLAGE AFRICA');
   assert(document.querySelector('.kosmos-detail').textContent.includes('Spende des Band-Tonstudios'));
   assert.equal(document.querySelector('.kosmos-source').getAttribute('href'),'/news/opera-village-africa?lang=de');
+  await click(document.querySelector('[data-kosmos-node="wilfrid-moulin"]'));
+  assert.equal(document.querySelector('#kosmos-selected-title').textContent,'WILFRID MOULIN');
+  assert.equal(document.querySelectorAll('.kosmos-detail li').length,4);
+  assert(document.querySelector('.kosmos-detail').textContent.includes('Paris'));
+  assert.equal(document.querySelector('.kosmos-detail > .textlink').getAttribute('href'),'/archive/history?lang=de#wilfrid-moulin');
   dom.reconfigure({url:'http://localhost:3000/kosmos?lang=de#front-242'});
   await act(async()=>window.dispatchEvent(new window.HashChangeEvent('hashchange')));
   assert.equal(document.querySelector('#kosmos-selected-title').textContent,'FRONT 242');

@@ -19,10 +19,11 @@ function load(relative) {
 }
 
 const {archiveFinds} = load('lib/archive-finds.ts');
-assert.equal(archiveFinds.length,6);
-assert.equal(new Set(archiveFinds.map(i=>i.id)).size,6);
+assert.equal(archiveFinds.length,18);
+assert.equal(new Set(archiveFinds.map(i=>i.id)).size,18);
 for(const item of archiveFinds){
  assert(fs.existsSync(path.join(project,'public',item.image)));
+ for (const photo of item.additionalImages ?? []) assert(fs.existsSync(path.join(project,'public',photo.image)));
  for(const field of ['kind','date','alt','intro','credit','provenance']) for(const lang of ['en','de','fr','es']) assert(item[field][lang]);
  for(const spot of item.spots){
   const c=spot.crop; assert(c.x>=0&&c.y>=0&&c.width>0&&c.height>0&&c.x+c.width<=100&&c.y+c.height<=100);
@@ -43,8 +44,9 @@ const click=async(el)=>{assert(el);await act(async()=>el.dispatchEvent(new windo
  for(const item of archiveFinds){
   await act(async()=>root.render(React.createElement(Viewer,{item,lang:'de'})));
   assert.equal(document.querySelectorAll('.find-marker').length,item.spots.length);
-  await click(document.querySelectorAll('.find-marker')[1]);
-  assert.equal(document.querySelector('#find-detail-title').textContent,item.spots[1].label.de);
+  const selectedIndex = Math.min(1, item.spots.length - 1);
+  await click(document.querySelectorAll('.find-marker')[selectedIndex]);
+  assert.equal(document.querySelector('#find-detail-title').textContent,item.spots[selectedIndex].label.de);
   assert.equal(document.querySelectorAll('[aria-pressed="true"]').length,2);
   await click(document.querySelector('[aria-haspopup="dialog"]'));
   assert(document.querySelector('dialog').open);
@@ -54,5 +56,5 @@ const click=async(el)=>{assert(el);await act(async()=>el.dispatchEvent(new windo
   assert(!document.querySelector('dialog').open);
  }
  await act(async()=>root.unmount());
- console.log('Archive: six records, assets, translations, crop bounds, detail selection and dialog zoom passed.');
+ console.log('Archive: eighteen records, assets, translations, crop bounds, detail selection and dialog zoom passed.');
 })().catch(err=>{console.error(err);process.exit(1);});

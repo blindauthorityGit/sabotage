@@ -1,3 +1,4 @@
+import WilfridMoulinProfile from '../../../components/WilfridMoulinProfile';
 import {pressArticles} from '../../../lib/press';
 import Link from 'next/link';
 import SiteHeader from '../../../components/SiteHeader';
@@ -79,7 +80,7 @@ export default async function History({searchParams}: {searchParams: Promise<{la
                 <div key={title} id={id}>
                   <dt>{title}</dt>
                   <dd>
-                    {typeof copy === 'string' ? copy : copy[lang]}
+                    {id === 'wilfrid-moulin' ? <WilfridMoulinProfile lang={lang} heading={false}/> : typeof copy === 'string' ? copy : copy[lang]}
                     {links?.map(link => <p key={link.url}><a className="textlink" href={link.url} target="_blank" rel="noopener noreferrer">{link.label} ↗</a></p>)}
                     {releaseSlugs?.map(slug => {
                       const release = releases.get(slug);

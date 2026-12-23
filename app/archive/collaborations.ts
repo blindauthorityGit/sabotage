@@ -95,7 +95,7 @@ export const collaborations: Chapter[] = [
     }},
   ]},
   {title: 'PHOTOGRAPHY & VISUAL ART', entries: [
-    {title: 'WILFRID MOULIN — PHOTOGRAPHY', copy: {
+    {title: 'WILFRID MOULIN — PHOTOGRAPHY', id: 'wilfrid-moulin', copy: {
       en: 'MOULIN contributed cover photography for ANNORLUNDA, LES ENFANTS SAUVAGES and SEXPLOITATION CINEMA. HALVOR BODIN designed the covers of ANNORLUNDA and LES ENFANTS SAUVAGES.',
       de: 'MOULIN fotografierte die Cover von ANNORLUNDA, LES ENFANTS SAUVAGES und SEXPLOITATION CINEMA. HALVOR BODIN gestaltete die Cover von ANNORLUNDA und LES ENFANTS SAUVAGES.',
       fr: 'MOULIN a signé les photos de pochette d’ANNORLUNDA, de LES ENFANTS SAUVAGES et de SEXPLOITATION CINEMA. HALVOR BODIN a conçu les pochettes d’ANNORLUNDA et de LES ENFANTS SAUVAGES.',

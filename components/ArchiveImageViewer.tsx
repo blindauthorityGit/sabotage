@@ -30,6 +30,7 @@ export default function ArchiveImageViewer({item, lang}: {item: ArchiveFind; lan
           style={{left: entry.x + '%', top: entry.y + '%'}} aria-pressed={selected === entry.id} aria-controls="find-selected-detail"
           aria-label={`${index + 1} · ${entry.label[lang]}`} onClick={() => select(entry.id)}>{index + 1}</button>)}
       </div>
+      {item.caption && <p className="find-caption">{item.caption}</p>}
       <div className="find-image-actions"><button className="btn primary" type="button" onClick={open} aria-haspopup="dialog">{tr(lang, 'ENLARGE IMAGE', 'BILD VERGRÖSSERN', 'AGRANDIR L’IMAGE', 'AMPLIAR IMAGEN')} ↗</button>
         <a className="textlink" href={item.image} target="_blank" rel="noopener noreferrer">{tr(lang, 'Open image file', 'Bilddatei öffnen', 'Ouvrir l’image', 'Abrir imagen')} ↗</a></div>
     </div>
