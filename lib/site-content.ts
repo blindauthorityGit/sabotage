@@ -1,3 +1,4 @@
+import {releaseStreaming as catalogueStreaming} from './release-links';
 import {operaVillageNews} from './opera-village-news';
 import {enrichRelease} from './release-metadata';
 import {almaMinuitRemixNews} from './alma-minuit-remix-news';
@@ -10,38 +11,6 @@ import {additionalCatalogueReleases, currentReleasesModule, enOrdreRelease, fall
 import {acousticCostumesNews, coldFragmentsNews, emmoBizNews, enOrdreNews, goddessNews, goneNews, memeNews, monCoeurNews, orageRemixNews, secretTracksNews, schlagerNews, sexploitationCinemaNews, subCultureNews, theFloodNews, tumulteNews} from './news';
 import {releaseArtworkKey, withCoverFallback} from './release-artwork';
 
-const catalogueStreaming: Readonly<Record<string, Link[]>> = {
-  'schlager': [
-    {label: 'Apple Music', url: 'https://music.apple.com/de/album/schlager-single/6838246911', kind: 'stream', enabled: true},
-    {label: 'Spotify', url: 'https://open.spotify.com/intl-de/album/7KMcIuIqFqAh0f9Ssa42cq', kind: 'stream', enabled: true},
-    {label: 'Amazon Music', url: 'https://amazon.de/music/player/albums/B0HSNPXXLZ', kind: 'stream', enabled: true},
-  ],
-  'tumulte': [
-    {label: 'Apple Music', url: 'https://music.apple.com/de/album/tumulte/6838247974', kind: 'stream', enabled: true},
-    {label: 'Amazon Music', url: 'https://amazon.de/music/player/albums/B0HSNMPCWV', kind: 'stream', enabled: true},
-    {label: 'Spotify', url: 'https://open.spotify.com/intl-de/album/0AkN97xVb6ajCUQz4AitWr', kind: 'stream', enabled: true},
-  ],
-  'sexploitation-cinema': [
-    {label: 'Apple Music', url: 'https://music.apple.com/de/album/sexploitation-cinema/6836268174', kind: 'stream', enabled: true},
-    {label: 'Amazon Music', url: 'https://amazon.de/music/player/albums/B0HS4FHL6M', kind: 'stream', enabled: true},
-    {label: 'Spotify', url: 'https://open.spotify.com/intl-de/album/5hXGN9JzEOG9R6arBbWm1a', kind: 'stream', enabled: true},
-  ],
-  goddess: [
-    {label: 'Apple Music', url: 'https://music.apple.com/de/album/goddess-ep/6835804170', kind: 'stream', enabled: true},
-    {label: 'Amazon Music', url: 'https://amazon.de/music/player/albums/B0HRZ7MY2N', kind: 'stream', enabled: true},
-    {label: 'Spotify', url: 'https://open.spotify.com/intl-de/album/4cxC4ODD9NIzRcLTZi6Kvn', kind: 'stream', enabled: true},
-  ],
-  annorlunda: [
-    {label: 'Apple Music', url: 'https://music.apple.com/de/album/annorlunda-ep/6831185707', kind: 'stream', enabled: true},
-    {label: 'Spotify', url: 'https://open.spotify.com/album/5IWeIOmlCJQD7mDGPMHvSB', kind: 'stream', enabled: true},
-    {label: 'Amazon Music', url: 'https://amazon.de/music/player/albums/B0HQDDXM2W', kind: 'stream', enabled: true},
-  ],
-  'les-enfants-sauvages': [
-    {label: 'Apple Music', url: 'https://music.apple.com/de/album/les-enfants-sauvages/6830698564', kind: 'stream', enabled: true},
-    {label: 'Spotify', url: 'https://open.spotify.com/album/5N52aUWQb8i0KXJAgJ1JE7', kind: 'stream', enabled: true},
-    {label: 'Amazon Music', url: 'https://amazon.de/music/player/albums/B0HQDDXM2W', kind: 'stream', enabled: true},
-  ],
-};
 
 function connectReleases(page: Page, releases: Awaited<ReturnType<typeof getReleases>>, useFallback: boolean): Page {
   const hasCurrentGrid = page.modules.some(module => module._type === 'module_releaseGrid' &&
